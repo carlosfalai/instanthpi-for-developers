@@ -1,0 +1,146 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NutritionCheck — AI Opinion — Deficiency check (iron, B12, vitamin D)</title>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#1E3A8A;--navy-ink:#152C6B;--gold:#B45309;--gold-2:#92400E;--gold-soft:#FEF3E7;--gold-line:#F0C99A;--bg:#F8FAFC;--surface:#fff;--ink:#0F172A;--muted:#64748B;--border:#CBD5E1;--border-soft:#E2E8F0;--green:#059669;--red:#DC2626;--serif:'EB Garamond',Georgia,serif;--sans:'Lato',system-ui,sans-serif}
+*{margin:0;padding:0;box-sizing:border-box}body{font-family:var(--sans);color:var(--ink);background:var(--bg);line-height:1.6}
+h1,h2,h3,h4{font-family:var(--serif);color:var(--navy);line-height:1.15;font-weight:600}
+.wrap{max-width:880px;margin:0 auto;padding:0 24px}
+.review-banner{background:repeating-linear-gradient(45deg,#FEF3C7,#FEF3C7 14px,#fff 14px,#fff 28px);border-bottom:2px solid var(--gold-line);text-align:center;padding:.7rem 1rem;font-weight:900;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-2)}
+header.hero{background:var(--surface);border-bottom:1px solid var(--border-soft);padding:2.2rem 0}
+.brand{font-family:var(--serif);font-weight:700;font-size:1.4rem;color:var(--navy)}
+.eyebrow{display:inline-block;font-weight:900;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:1rem 0 .4rem}
+header.hero h1{font-size:clamp(1.6rem,4vw,2.2rem);margin-bottom:.5rem}
+.snap{display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem;margin-top:1.2rem}
+.snap div{background:var(--bg);border:1px solid var(--border-soft);border-radius:9px;padding:.7rem .85rem}
+.snap .k{font-size:.66rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:900}
+.snap .v{font-family:var(--serif);font-size:1.05rem;color:var(--navy);font-weight:600}
+.qline{color:var(--navy-ink);font-size:1.05rem;font-style:italic;font-family:var(--serif);border-left:3px solid var(--gold);padding-left:1rem;margin-top:1.2rem}
+.pipe{background:#EEF2FF;border:1px solid #C7D2FE;border-radius:10px;padding:.8rem 1rem;margin-top:1.1rem;font-size:.82rem;color:#3730A3}
+.pipe b{color:#1E3A8A}
+section{padding:1.9rem 0;border-top:1px solid var(--border-soft)}
+.sec-eyebrow{display:flex;align-items:center;gap:.7rem;margin-bottom:1rem}
+.sec-eyebrow .num{width:28px;height:28px;border-radius:7px;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-weight:700;flex:none}
+.sec-eyebrow h2{font-size:1.35rem}
+.sec-eyebrow .who{margin-left:auto;font-size:.68rem;font-weight:900;letter-spacing:.05em;text-transform:uppercase;color:var(--gold);background:var(--gold-soft);border:1px solid var(--gold-line);padding:.22rem .55rem;border-radius:6px}
+.verdict{border-radius:12px;padding:1.4rem 1.6rem;color:#fff}
+.verdict.v-strong{background:linear-gradient(160deg,#047857,#065F46)}
+.verdict.v-moderate{background:linear-gradient(160deg,#B45309,#92400E)}
+.verdict.v-weak{background:linear-gradient(160deg,#B91C1C,#7F1D1D)}
+.verdict.v-insuff{background:linear-gradient(160deg,#475569,#334155)}
+.verdict .lvl{font-size:.74rem;font-weight:900;letter-spacing:.12em;text-transform:uppercase;opacity:.92}
+.verdict h3{color:#fff;font-size:1.4rem;margin:.3rem 0 .5rem}.verdict p{color:#fff;opacity:.96}
+table.chron,table.deb{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--border);border-radius:10px;overflow:hidden}
+table.chron th,table.chron td,table.deb th,table.deb td{text-align:left;padding:.6rem .8rem;border-bottom:1px solid var(--border-soft);font-size:.9rem;vertical-align:top}
+table.chron th,table.deb th{background:var(--bg);font-size:.66rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:900}
+table.chron td.d,table.deb td.d{white-space:nowrap;font-weight:700;color:var(--navy);width:120px}table.chron td.s{color:var(--muted);font-size:.8rem;width:140px}
+table.chron tr:last-child td,table.deb tr:last-child td{border-bottom:none}
+.opinion h4{font-family:var(--sans);font-weight:900;font-size:.74rem;text-transform:uppercase;letter-spacing:.05em;color:var(--gold);margin:1rem 0 .25rem}.opinion h4:first-child{margin-top:0}.opinion p{margin-bottom:.5rem}
+ul.clean{list-style:none;display:flex;flex-direction:column;gap:.5rem}ul.clean li{display:flex;gap:.6rem;font-size:.95rem}ul.clean li::before{content:"›";color:var(--gold);font-weight:700;flex:none}
+.legal{background:linear-gradient(160deg,var(--navy),var(--navy-ink));border-radius:12px;padding:1.5rem;color:#fff}
+.legal h3{color:#fff;margin-bottom:.2rem}.legal .ds{color:#C7D2FE;font-size:.82rem;margin-bottom:1rem}
+.legal ul{list-style:none;display:flex;flex-direction:column;gap:.6rem;margin-bottom:1rem}.legal li{display:flex;gap:.6rem;color:#EEF2FF;font-size:.94rem;align-items:flex-start}.legal li::before{content:"§";color:var(--gold-line);font-weight:700;flex:none;font-family:var(--serif)}
+.helps{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:9px;padding:.85rem 1rem;color:#fff;font-size:.92rem}.helps b{color:var(--gold-line)}
+.deb-note{margin-top:.9rem;font-size:.92rem}.deb-note b{color:var(--navy)}
+.signoff{margin-top:1.2rem;padding:1.1rem 1.3rem;border:1px dashed var(--gold-line);border-radius:10px;background:var(--gold-soft)}
+.signoff .lbl{font-size:.72rem;font-weight:900;text-transform:uppercase;letter-spacing:.06em;color:var(--gold-2);margin-bottom:.4rem}
+.signoff .name{font-family:var(--serif);font-style:italic;font-size:1.1rem;color:var(--navy);font-weight:600}
+.muted{color:var(--muted)}
+.disclaimer{background:var(--gold-soft);border:1px solid var(--gold-line);border-radius:9px;padding:.85rem 1.1rem;font-size:.8rem;color:var(--gold-2);margin-top:1.2rem}
+.warn{background:#FEF2F2;border:1px solid #FECACA;color:#991B1B;border-radius:9px;padding:.8rem 1rem;font-size:.85rem;margin:1rem 0}
+footer{background:var(--navy-ink);color:#C7D2FE;padding:1.6rem 0;margin-top:1.5rem;text-align:center;font-size:.85rem}
+@media(max-width:640px){.snap{grid-template-columns:1fr 1fr}}
+</style>
+<style media="print">
+@page { margin: 11mm 10mm; }
+section, .verdict, table, .snap, .pipe, .qline, .legal, .signoff, .opinion h4, ul.clean li, tr
+  { break-inside: avoid !important; page-break-inside: avoid !important; }
+h1, h2, h3, .sec-eyebrow { break-after: avoid !important; page-break-after: avoid !important; }
+.wrap { max-width: 100% !important; }
+</style></head><body>
+<div style="background:#1E3A8A;color:#fff;text-align:center;padding:8px;font-family:Lato,sans-serif;font-size:.8rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase">SAMPLE REPORT · fictional customer created for system verification · no real persons or data</div>
+<div class="review-banner">100% AI-AUTOMATED REPORT &middot; produced by the AI Council &middot; never reviewed by any human being</div>
+<header class="hero"><div class="wrap">
+  <div class="brand">NutritionCheck<span style="color:var(--gold)"> · AI Opinion & Discussion</span></div>
+  <span class="eyebrow">100% AI nutrition discussion</span>
+  <h1>Deficiency check (iron, B12, vitamin D)</h1>
+  <div class="snap">
+    <div><div class="k">Client</div><div class="v">Test Client Singh</div></div>
+    <div><div class="k">Matter</div><div class="v" style="font-size:.92rem">Deficiency check (iron, B12, vitamin D…)</div></div>
+    <div><div class="k">Region</div><div class="v" style="font-size:.92rem">British Columbia, Canada</div></div>
+    <div><div class="k">Package</div><div class="v" style="font-size:.92rem">NutritionCheck — 5-AI Council</div></div>
+  </div>
+  <div class="qline">Vegetarian with ferritin 11 and constant fatigue — what does the evidence say I should change first?</div>
+  <div class="pipe"><b>Private by design:</b> every AI model ran on AWS Bedrock under a signed HIPAA BAA — no outside model was contacted, nothing was stored, and none of this is used for training. Council: <b>Claude Sonnet 4.6 · Amazon Nova Pro · Llama 4 Maverick · Claude Opus 4.1 · Mistral Pixtral Large</b>. Chair: <b>Claude Opus 4.1</b>.</div>
+  
+</div></header>
+
+<div class="wrap">
+<section style="border-top:none">
+  <div class="sec-eyebrow"><div class="num">1</div><h2>Opinion</h2><span class="who">Panel consensus</span></div>
+  <div class="verdict v-strong"><div class="lvl">Strong</div><h3>Iron deficiency anemia is the primary driver of fatigue; addressing tea timing and enhancing non-heme iron absorption should be first priority</h3><p>Ferritin 11 µg/L with hemoglobin 118 g/L confirms iron deficiency anemia per WHO criteria. Literature strongly supports this as the main fatigue cause, with tea inhibition of iron absorption being a critical modifiable factor (Hurrell et al., Eur J Clin Nutr 1999). Secondary concerns include borderline B12 and insufficient vitamin D.</p></div>
+</section>
+
+<section>
+  <div class="sec-eyebrow"><div class="num">2</div><h2>Diet, labs & health chronology</h2><span class="who">Panel consensus</span></div>
+  <table class="chron"><thead><tr><th>Date</th><th>Event</th><th>Source</th></tr></thead><tbody><tr><td class="d">baseline</td><td>34-year-old female, lacto-vegetarian for 10 years</td><td class="s">client narrative</td></tr><tr><td class="d">past year</td><td>Exhausted, heavy periods, hair shedding</td><td class="s">client narrative</td></tr><tr><td class="d">current</td><td>Training for 10k but crashing on runs</td><td class="s">client narrative</td></tr><tr><td class="d">recent</td><td>Ferritin 11 µg/L (ref 15-247)</td><td class="s">lab panel</td></tr><tr><td class="d">recent</td><td>Hemoglobin 118 g/L (ref 120-160)</td><td class="s">lab panel</td></tr><tr><td class="d">recent</td><td>Vitamin B12 210 pmol/L (ref &gt;220)</td><td class="s">lab panel</td></tr><tr><td class="d">recent</td><td>25-OH Vitamin D 48 nmol/L (ref 75-150)</td><td class="s">lab panel</td></tr><tr><td class="d">recent</td><td>Fasting glucose 6.1 mmol/L, HbA1c 5.9%</td><td class="s">lab panel</td></tr><tr><td class="d">recent</td><td>LDL-C 3.8, ApoB 1.15 g/L, TG 2.1 mmol/L</td><td class="s">lab panel</td></tr><tr><td class="d">typical day</td><td>Oatmeal with almond milk, lentil soup, paneer with rice, lots of tea with meals</td><td class="s">diet description</td></tr><tr><td class="d">recent</td><td>L5-S1 and C5-C6 disc herniations with nerve root contact</td><td class="s">MRI reports</td></tr></tbody></table>
+</section>
+
+<section>
+  <div class="sec-eyebrow"><div class="num">3</div><h2>AI Council opinion</h2><span class="who">AI Council consensus</span></div>
+  <div class="opinion">
+    <h4>Impression</h4><p>Iron deficiency anemia with multiple nutritional gaps in vegetarian athlete</p>
+    <h4>Analysis — eating pattern, biomarkers, and gaps discussed in the literature</h4><p>Tea with meals reduces non-heme iron absorption 60-90% (Hurrell et al., Eur J Clin Nutr 1999). Ferritin &lt;30 µg/L causes fatigue even without anemia (Vaucher et al., BMJ 2012). Heavy menses plus endurance training compound iron losses (Peeling et al., Sports Med 2008). B12 at 210 pmol/L below functional threshold of 220-250 (Carmel, Annu Rev Nutr 2008). Vitamin D 48 nmol/L below Canadian target 75 (Osteoporosis Canada 2010). Unexpected atherogenic lipid profile (LDL 3.8, ApoB 1.15) with prediabetic HbA1c 5.9% suggests insulin resistance despite vegetarian diet (Diabetes Canada 2023).</p>
+    <h4>What the evidence says would change first</h4><p>Moving tea between meals and adding vitamin C to iron-rich foods should improve absorption within weeks; ferritin typically responds in 4-8 weeks if absorption improves</p>
+    <h4>What to bring to your physician or a registered dietitian</h4><p>Bring full panel to physician for iron supplementation decision, B12/MMA testing, and evaluation of unexpected lipid profile in vegetarian. Registered dietitian consultation for comprehensive meal planning.</p>
+  </div>
+  <div class="signoff"><div class="lbl">How this opinion was produced</div>
+    <div class="name">100% AI — you asked the AI Council for its opinion. Independent AI models, all running on AWS Bedrock under a signed HIPAA BAA, debated the facts and a chair model wrote this consensus. No human reviewed it before delivery; nothing was stored; no outside model was contacted.</div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-eyebrow"><div class="num">4</div><h2>Info and tests that would sharpen this picture</h2><span class="who">Panel</span></div>
+  <ul class="clean"><li>TSH for thyroid status</li><li>Methylmalonic acid for B12 function</li><li>Fasting insulin</li><li>Menstrual flow quantification</li></ul>
+</section>
+
+<section>
+  <div class="sec-eyebrow"><div class="num">5</div><h2>What you should do next</h2><span class="who">Panel</span></div>
+  <ul class="clean"><li>Physician evaluation for iron supplementation protocol</li><li>Dietitian consultation for meal timing optimization</li><li>Recheck ferritin in 8-12 weeks</li></ul>
+</section>
+
+<section>
+  <div class="sec-eyebrow"><div class="num">6</div><h2>Questions to open the discussion with a specialist</h2><span class="who">Bring these with you</span></div>
+  <div class="disclaimer" style="margin:0 0 1rem"><b>Our system doesn't replace the specialist — it prepares you for them.</b> Walk in with these and the meeting starts at the deep end.</div>
+  <ul class="clean"><li>Given my ferritin is 11 with hemoglobin 118, what iron supplementation protocol would you recommend, and should we consider alternate-day dosing per Moretti et al. 2015?</li><li>My B12 is 210 pmol/L — should we check methylmalonic acid to assess functional deficiency before supplementing?</li><li>I drink tea with every meal — how long should I wait between meals and tea to optimize iron absorption?</li><li>With heavy periods and endurance training, am I losing more iron than a typical vegetarian can replace through diet alone?</li><li>My LDL and ApoB are elevated despite being vegetarian — should we check thyroid function or consider familial hypercholesterolemia?</li><li>Would vitamin C supplements with meals help, or is food-based vitamin C sufficient for iron absorption enhancement?</li><li>Given my disc herniations on MRI, could neurological factors be contributing to my exercise intolerance beyond the nutritional deficiencies?</li><li>With HbA1c at 5.9%, should we discuss the glycemic load of my current vegetarian diet pattern?</li></ul>
+</section>
+
+<section>
+  <div class="sec-eyebrow"><div class="num">7</div><h2>Considerations for your clinician</h2><span class="who">Panel</span></div>
+  <div class="legal">
+    <h3>Things your physician or dietitian should weigh</h3>
+    <div class="ds">Decision-support — not legal advice. The lawyer decides.</div>
+    <ul><li>Disc herniations may contribute to fatigue</li><li>Heavy menses may need gynecologic evaluation</li><li>Unexpected lipid profile needs investigation</li></ul>
+    <div class="helps"><b>How this helps:</b> This analysis identifies iron deficiency as the primary target while flagging secondary deficiencies and unexpected metabolic findings. It provides specific evidence-based dietary modifications and appropriate questions for healthcare providers.</div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-eyebrow"><div class="num">8</div><h2>The AI Council — the debate</h2><span class="who">Claude Sonnet 4.6 · Amazon Nova Pro · Llama 4 Maverick · Claude Opus 4.1 · Mistral Pixtral Large</span></div>
+  <table class="deb"><thead><tr><th>Expert</th><th>Opening position</th><th>After discussion</th></tr></thead><tbody><tr><td class="d" style="width:150px">Claude Sonnet 4.6</td><td>Strong — This lacto-vegetarian woman presents with a convergence of low ferritin, borderline-low B12, insufficient vitamin D, and an atherogenic lipid profile — all representing substantial, evidence-supported optimization opportunities, with iron repletion the most urgent first step.</td><td>Strong — Position maintained: iron-deficiency anemia is the primary evidence-based target, with B12 functional status, vitamin D insufficiency, and an underappreciated cardiometabolic cluster as concurrent concerns — all requiring physician and registered dietitian involvement before any intervention.</td></tr><tr><td class="d" style="width:150px">Amazon Nova Pro</td><td>Strong — Addressing iron deficiency should be the priority.</td><td>Strong — Addressing iron deficiency should be the priority, with B12 and vitamin D considered secondary.</td></tr><tr><td class="d" style="width:150px">Llama 4 Maverick</td><td>Strong — The client's iron stores are low, and dietary changes may help alleviate fatigue.</td><td>Strong — The client's iron deficiency is a priority nutritional concern that warrants dietary modification.</td></tr><tr><td class="d" style="width:150px">Claude Opus 4.1</td><td>Strong — Multiple nutritional deficiencies with iron deficiency anemia as the primary driver of fatigue, requiring evidence-based dietary modifications to enhance iron absorption and address concurrent B12 and vitamin D insufficiencies.</td><td>Strong — Triple deficiency pattern (iron, B12, D) with iron deficiency anemia as primary but not sole driver, requiring comprehensive evidence-based dietary modification beyond single-nutrient focus</td></tr><tr><td class="d" style="width:150px">Mistral Pixtral Large</td><td>Strong — Evidence suggests prioritizing iron status and absorption for potential improvement in fatigue and hemoglobin levels.</td><td>Strong — Iron deficiency is the primary concern, with dietary modifications to enhance iron absorption strongly supported by the literature.</td></tr></tbody></table>
+  <div class="deb-note"><b>Consensus:</b> All analysts agreed ferritin 11 µg/L represents iron deficiency requiring urgent attention, tea inhibits non-heme iron absorption, and multiple deficiencies exist. All appropriately avoided prescribing specific supplement doses.</div>
+  <div class="deb-note"><b>Dissent:</b> Disagreement on B12 urgency (some called it borderline, others functional deficiency — ruled as requiring MMA testing). Dispute over citing Harvey 2005 for 80% increased iron needs (unverifiable — ruled as excluded). Some underweighted the atherogenic lipid profile (ruled as significant finding requiring investigation).</div>
+  <div class="deb-note"><b>How the debate evolved:</b> Initial focus on iron quickly expanded to recognize multiple deficiencies and unexpected metabolic findings. Claude Sonnet's emphasis on tea timing and the counterintuitive lipid profile shifted discussion toward comprehensive pattern recognition rather than single-nutrient focus.</div>
+</section>
+
+<section>
+  <div class="sec-eyebrow"><div class="num">9</div><h2>Your own account (verbatim)</h2><span class="who">Intake</span></div>
+  <div class="qline" style="margin-bottom:1rem">Your question to the AI Council: Vegetarian with ferritin 11 and constant fatigue — what does the evidence say I should change first?</div>
+  <div class="opinion"><p>FICTIONAL TEST CASE. Female, 34, lacto-vegetarian for 10 years. Exhausted for the past year, heavy periods, hair shedding. Labs attached: ferritin 11, hemoglobin 118, B12 210, vitamin D 48. Typical day: oatmeal with almond milk, lentil soup, paneer with rice, lots of tea with meals. Training for a 10k but crashing on runs. No meds except an occasional multivitamin.</p></div>
+  <div class="disclaimer"><b>Prepared for:</b> Test Client Singh &middot; client@example.com &middot; submitted . Files analyzed: test-records.pdf.</div>
+  <div class="disclaimer"><b>Disclaimer:</b> This is an informational, 100% AI-generated nutrition DISCUSSION based on the records and diet information you provided. It is NOT reviewed by a physician or dietitian or any human before delivery, is NOT medical advice or nutrition therapy, is not a prescribed diet or treatment plan, and does not replace a licensed physician or registered dietitian. Every suggestion is literature discussion to bring to your own clinician — especially if you have a medical condition or take medication.</div>
+  <div class="disclaimer"><b>Privacy:</b> the entire AI Council ran on AWS Bedrock under a signed HIPAA BAA — no outside model was ever contacted, your material was never stored, and none of it is used for training (ours or anyone's). Never reviewed by any human being. When this PDF reached you, every copy of your data was gone.</div>
+</section>
+</div>
+<footer>NutritionCheck &middot; AI Opinion & Discussion &middot; 100% AI-automated &middot; instanthpi.ai</footer>
+</body></html>

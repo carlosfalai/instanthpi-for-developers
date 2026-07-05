@@ -1,0 +1,289 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UsuryCheck — how much are your loans, cards, and financing really costing you? | AI Wealth Audit & Opinion</title>
+<meta name="description" content="How much are you REALLY paying to borrow? Upload your statements — the AI Council finds every dollar, then names the cheaper option. 100% AI-automated — the AI Council debates, your PDF arrives by email.">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#1E3A8A;--navy-ink:#152C6B;--gold:#B45309;--gold-2:#92400E;--gold-soft:#FEF3E7;--gold-line:#F0C99A;--bg:#F8FAFC;--ink:#0F172A;--muted:#64748B;--border:#CBD5E1;--border-soft:#E2E8F0;--green:#059669;--serif:'EB Garamond',Georgia,serif;--sans:'Lato',system-ui,sans-serif}
+*{margin:0;padding:0;box-sizing:border-box}body{font-family:var(--sans);color:var(--ink);background:var(--bg);line-height:1.65}
+h1,h2,h3{font-family:var(--serif);color:var(--navy);line-height:1.15;font-weight:600}
+.wrap{max-width:880px;margin:0 auto;padding:0 24px}
+.disclaimer-bar{background:#7F1D1D;color:#FEF2F2;text-align:center;padding:.55rem 1rem;font-size:.78rem;font-weight:900;letter-spacing:.06em;text-transform:uppercase}
+nav.master{background:#0b0e12;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:2px 4px;padding:.6rem .8rem;font-size:.82rem;font-weight:700;font-family:'Courier New',monospace;letter-spacing:.02em}
+nav.master a{color:#C7D2FE;text-decoration:none;padding:.35rem .7rem;border-radius:7px}
+nav.master a:hover{color:#fff}
+nav.master a.brand{color:#F0C99A;font-weight:900;letter-spacing:.1em}
+nav.master a.hub{color:#fff;background:rgba(255,255,255,.12)}
+nav.top{background:#fff;border-bottom:1px solid var(--border-soft);display:flex;flex-wrap:wrap;justify-content:center;gap:2px;padding:.6rem .8rem;font-size:.85rem;font-weight:700}
+nav.top a{color:var(--muted);text-decoration:none;padding:.35rem .7rem;border-radius:7px}
+nav.top a.on{color:var(--navy);background:var(--gold-soft)}
+nav.top a.home{color:var(--gold-2)}
+header.hero{background:#fff;border-bottom:1px solid var(--border-soft);padding:3rem 0 2.6rem}
+.eyebrow{display:inline-block;font-weight:900;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:.6rem}
+header.hero h1{font-size:clamp(1.7rem,4.4vw,2.5rem);margin-bottom:.9rem;max-width:800px}
+.lead{color:#334155;font-size:1.05rem;max-width:760px}
+.cta{display:inline-block;margin-top:1.4rem;background:var(--navy);color:#fff;border-radius:10px;padding:.9rem 1.6rem;font-weight:900;text-decoration:none}
+.safety{margin-top:1.2rem;background:#FEF2F2;border:1px solid #FECACA;color:#991B1B;border-radius:10px;padding:.8rem 1.1rem;font-size:.9rem;max-width:760px}
+section{padding:2.6rem 0;border-top:1px solid var(--border-soft)}
+section.dark{background:linear-gradient(160deg,var(--navy),var(--navy-ink));color:#EEF2FF;border:none}
+h2{font-size:1.6rem;margin-bottom:1rem}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:.9rem;margin-top:1.2rem}
+.step{background:#fff;border:1px solid var(--border-soft);border-radius:11px;padding:1rem}
+.step .n{width:26px;height:26px;border-radius:7px;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-weight:700;margin-bottom:.5rem}
+.step h3{font-size:1rem;margin-bottom:.25rem}.step p{font-size:.85rem;color:var(--muted)}
+.benchline{max-width:760px;font-size:.95rem;color:#C7D2FE;margin-bottom:1.1rem}
+.benchwrap{overflow-x:auto;margin:.4rem 0 1rem}
+.benchtbl{width:100%;min-width:640px;border-collapse:collapse;font-size:.9rem}
+.benchtbl th{text-align:left;padding:.5rem .7rem;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:#F0C99A;border-bottom:1px solid rgba(255,255,255,.3)}
+.benchtbl td{padding:.55rem .7rem;border-bottom:1px solid rgba(255,255,255,.12);vertical-align:top}
+.benchtbl td b{font-size:.98rem}
+.benchtbl td.na{color:#8B9CD9}
+.vhead{color:#fff;margin:1.7rem 0 .5rem;font-size:1.02rem}
+.vkey{font-size:.7rem;font-weight:600;color:#C7D2FE;margin-left:.8rem;letter-spacing:.04em}
+.vkey .k{display:inline-block;width:10px;height:10px;border-radius:2px;vertical-align:-1px}
+.vkey .k.hum{background:#F59E0B}.vkey .k.ai{background:#60A5FA}
+.vchart{display:flex;gap:10px;align-items:stretch;min-width:720px;padding-top:6px}
+.vcol{flex:1;min-width:76px;text-align:center}
+.varea{height:180px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;border-bottom:1px solid rgba(255,255,255,.28)}
+.vval{font-size:.8rem;font-weight:800;color:#fff;margin-bottom:4px}
+.vbar{display:block;width:68%;max-width:44px;background:linear-gradient(180deg,#60A5FA,#2563EB);border-radius:6px 6px 0 0}
+.vcol.human .vbar{background:linear-gradient(180deg,#FBBF24,#D97706)}
+.vname{margin-top:8px;font-size:.66rem;line-height:1.3;color:#C7D2FE}
+.vname b{display:block;color:#fff;font-size:.72rem}
+.vname .src{display:block;margin-top:3px}
+.vwarn{display:block;color:#FCA5A5;font-size:.62rem;margin-top:2px}
+.vmiss{font-size:.72rem;color:#94A3B8;margin:.5rem 0 0}
+.benchtbl .why{display:block;font-size:.74rem;color:#A5B4FC;font-weight:400;max-width:340px;line-height:1.4}
+.benchtbl a.src{font-size:.74rem;color:#F0C99A;text-decoration:none;white-space:nowrap;margin-left:.35rem}
+.benchtbl a.src:hover{text-decoration:underline}
+.benchtbl tr.human td{background:rgba(240,201,154,.10)}
+.benchtbl tr.human .why{color:#F0C99A}
+.bmeter{height:6px;border-radius:4px;background:rgba(255,255,255,.14);margin-bottom:.3rem;max-width:220px}
+.bmeter i{display:block;height:100%;border-radius:4px;background:#7FB0E9}
+.bmeter i.hum{background:#F0C99A}
+.benchprice{font-weight:900;color:#F0C99A}.benchsrc{font-size:.78rem;opacity:.75;margin-top:.8rem;max-width:860px}
+.panelnote{margin-top:1rem;background:rgba(240,201,154,.10);border:1px solid rgba(240,201,154,.35);border-radius:10px;padding:.9rem 1.1rem;font-size:.85rem;line-height:1.55;color:#E6ECFF;max-width:860px}.panelnote b{color:#F0C99A}
+.roster{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.85rem}
+.chip{display:inline-block;font-size:.72rem;line-height:1.3;background:rgba(255,255,255,.06);border:1px solid rgba(240,201,154,.28);border-radius:999px;padding:.28rem .6rem;color:#DCE4FA}
+.chip b{color:#fff;font-weight:800}
+.rostfoot{display:block;margin-top:.7rem;font-size:.74rem;color:#C7D2FE}
+.benchsrc a{color:#F0C99A}
+table.cmp{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--border);border-radius:11px;overflow:hidden;margin-top:1rem}
+table.cmp td{padding:.75rem 1rem;border-bottom:1px solid var(--border-soft);font-size:.95rem}
+table.cmp tr:last-child td{border-bottom:none;background:var(--gold-soft);font-weight:700}
+table.cmp td.amt{text-align:right;white-space:nowrap;font-weight:700;color:var(--navy)}
+.punch{margin-top:.9rem;color:var(--gold-2);font-family:var(--serif);font-style:italic;font-size:1.08rem}
+form#intake{background:#fff;border:1px solid var(--border);border-radius:14px;padding:1.6rem;margin-top:1.2rem}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
+.fld{margin-bottom:.9rem}.fld label{display:block;font-weight:900;font-size:.74rem;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-bottom:.3rem}
+.fld input,.fld select,.fld textarea{width:100%;border:1px solid var(--border);border-radius:9px;padding:.65rem .8rem;font:inherit;background:var(--bg)}
+.btn{background:var(--green);color:#fff;border:none;border-radius:10px;padding:.95rem 1.7rem;font:inherit;font-weight:900;cursor:pointer;font-size:1.02rem}
+.disc{margin-top:1rem;font-size:.8rem;color:var(--muted)}
+details{background:#fff;border:1px solid var(--border-soft);border-radius:10px;padding:.9rem 1.1rem;margin-bottom:.7rem}
+summary{font-weight:700;cursor:pointer;color:var(--navy)}details p{margin-top:.6rem;color:#334155;font-size:.93rem}
+footer{background:var(--navy-ink);color:#C7D2FE;padding:1.8rem 0;text-align:center;font-size:.85rem}
+footer a{color:#F0C99A}
+@media(max-width:720px){.steps{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}}
+</style></head><body>
+
+<div class="disclaimer-bar">100% AI-automated service &middot; never reviewed by any human being &middot; never stored &middot; never used for training &middot; not professional advice</div>
+<div style="background:#92400E;color:#FEF3E7;text-align:center;padding:.55rem 1rem;font-size:.82rem;font-weight:700;line-height:1.5">We're building this in the open, one piece at a time. <b>Paid reports are paused right now</b> while we finish a verification step with AWS &mdash; nothing is being charged. Sample reports and info are fully available. <a href="/status" style="color:#fff;text-decoration:underline;font-weight:900">See full status &amp; a note from the founder &rarr;</a></div>
+
+<nav class="master">
+  <a class="brand" href="https://instanthpi.ai">&#9666; INSTANTHPI</a>
+  <a href="https://instanthpi.ai/network/">Healthcare Blockchain</a>
+  <a class="hub" href="/">AI Council</a>
+  <a href="https://instanthpi.ai/donations/">Donations</a>
+  <a href="https://instanthpi.ai/courses/">Courses</a>
+  <a href="https://instanthpi.ai/physicians/">For Physicians</a>
+  <a href="https://instanthpi.ai/developers/">Developers</a>
+  <a href="https://github.com/carlosfalai/free-universal-healthcare-ai">GitHub</a>
+</nav>
+<nav class="top"><a href="/">CaseCheck</a><a href="/divorce">DivorceCheck</a><a href="/immortality">ImmortalityCheck</a><a href="/nutrition">NutritionCheck</a><a href="/disability">DisabilityCheck</a><a href="/marriage">MarriageCounsellingCheck</a><a href="/usury" class="on">UsuryCheck</a><a href="/canada">CanadaCheck</a><a href="/woman">WomanCheck $5</a><a href="/relationship">RelationshipCheck $5</a><a href="/random">RandomCheck $5</a><a href="/alpha">AlphaCheck $100</a><a href="/stacy">StacyCheck $100</a></nav>
+
+<header class="hero"><div class="wrap">
+  <span class="eyebrow">UsuryCheck &middot; an AI Council product</span>
+  <h1>How much are you REALLY paying to borrow? Upload your statements — the AI Council finds every dollar, then names the cheaper option.</h1>
+  <p class="lead">Send your credit-card, bank, loan, and lease statement PDFs (12+ months is best). Every transaction is parsed and totaled deterministically — then independent AI models debate your money: the <b>borrowing ledger</b> (what ALL your loans, cards, leases, financing, and bank fees actually cost you per year), and for each cost the <b>better option</b> — the cheap reliable used car instead of the financed one, consolidation instead of 19.99% revolving, no-fee banking, cheaper equivalents for what you overpay. Plus your spending habits, the <b>things to immediately stop</b> (each with $/month recovered), the <b>guards to install</b>, and what fixing it is worth compounded over 1/5/10 years. The consensus <b>AI Wealth Audit PDF lands in your inbox automatically</b>.</p>
+  
+  <a class="cta" href="#start">Ask the council — from $25</a>
+  <a class="cta" style="background:transparent;color:var(--navy);border:2px solid var(--navy)" href="/sample-usury.html">See a sample report</a>
+</div></header>
+
+<section style="border-top:none">
+  <div class="wrap">
+    <span class="eyebrow">Fully automated — payment in, PDF out</span>
+    <h2>How it works</h2>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><h3>Pay</h3><p>Stripe checkout. Pick your council size — $25 to $999.</p></div>
+      <div class="step"><div class="n">2</div><h3>Ask &amp; upload</h3><p>On the next page: your question, your situation, and any PDFs. Held only in memory — never stored.</p></div>
+      <div class="step"><div class="n">3</div><h3>The council debates</h3><p>On AWS Bedrock under a signed HIPAA BAA — no outside model is ever contacted. Independent AIs open, critique each other, a chair writes the consensus.</p></div>
+      <div class="step"><div class="n">4</div><h3>Your PDF arrives</h3><p>The AI Opinion lands in your inbox automatically — usually within the hour. Then every copy of your data is gone.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <span class="eyebrow">Security on this check</span>
+    <h2>How UsuryCheck protects you</h2>
+    <div class="steps" style="grid-template-columns:repeat(3,1fr)">
+      <div class="step"><h3>Nothing is stored</h3><p>Your documents and details are handled only in memory while the council debates, then discarded the moment your PDF is sent. No database, no folder, nothing to leak. The only record kept is the delivery email itself — fingerprinted (SHA-256) so the report's authenticity can always be proven and forgeries disproven.</p></div>
+      <div class="step"><h3>AI runs under a signed BAA</h3><p>Every AI model runs on AWS Bedrock under a signed Business Associate Agreement (BAA). No outside model is ever contacted; your case is sent only to those in-BAA models and is never stored.</p></div>
+      <div class="step"><h3>Never used for training</h3><p>Your material produces your report and nothing else — it is never used to train models, ours or anyone's.</p></div>
+      <div class="step"><h3>No human eyes</h3><p>100% automated end to end — never reviewed by any human being.</p></div>
+      <div class="step"><h3>Payments by Stripe</h3><p>Card data goes to Stripe's hosted checkout and never touches our servers.</p></div>
+      <div class="step"><h3>Encrypted in transit</h3><p>Everything you send travels over TLS-encrypted connections.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <span class="eyebrow">Our brand is security</span>
+    <h2>Access to anonymity, security, and AI Councils.</h2>
+    <p class="lead" style="font-size:.98rem">The purpose of the AI Council is to throw complex topics and discussions into <b>debate between independent, integrated AI models and LLMs</b> — positions, critique, consensus — and hand you the result, while protecting your <b>security, confidentiality, and anonymity</b>: every AI model runs on AWS Bedrock under a signed HIPAA Business Associate Agreement (BAA), no outside model is ever contacted, and <b>nothing you send is ever stored</b> — it is held in memory only while the council debates, then discarded. Every AI Council product is 100% automated, <b>never reviewed by any human being</b>, and <b>never used for training</b>, ours or anyone's.</p>
+  </div>
+</section>
+
+
+<section class="dark" id="bench">
+  <div class="wrap">
+    <span class="eyebrow" style="color:#F0C99A">These are opinions — here are the scores behind them</span>
+    <h2 style="color:#fff">The AI Council vs humans, benchmarked — every number links to its source</h2>
+    <p class="benchline">The same council that runs our medical and legal checks — models scoring ~92% on medical licensing (MedQA) and 82–84% on legal reasoning (LegalBench) — pointed at your money. Every dollar figure is computed deterministically from your statements before any AI sees them: the council debates the judgment, never the arithmetic. Still AI <b>opinions</b> — not financial, tax, or investment advice.</p>
+    
+    <h3 class="vhead">Medicine — MedQA (USMLE-style) <span class="vkey"><i class="k hum"></i> human &nbsp;&nbsp; <i class="k ai"></i> AI</span></h3>
+    <div class="benchwrap"><div class="vchart">
+      <div class="vcol">
+        <div class="varea"><span class="vval">92.5%</span><i class="vbar" style="height:92.5%"></i></div>
+        <div class="vname"><b>Claude Opus 4.1</b><span>Anthropic · chairs the consensus</span><a class="src" href="https://www.vals.ai/benchmarks/medqa" target="_blank" rel="noopener">vals.ai &#8599;</a></div>
+      </div>
+      <div class="vcol">
+        <div class="varea"><span class="vval">92.1%</span><i class="vbar" style="height:92.1%"></i></div>
+        <div class="vname"><b>Claude Sonnet 4.6</b><span>Anthropic · senior seat</span><a class="src" href="https://www.vals.ai/benchmarks/medqa" target="_blank" rel="noopener">vals.ai &#8599;</a></div>
+      </div>
+      <div class="vcol human">
+        <div class="varea"><span class="vval">87%</span><i class="vbar" style="height:87%"></i></div>
+        <div class="vname"><b>Expert physicians, same questions</b><span>human reference</span><a class="src" href="https://arxiv.org/abs/2207.08143" target="_blank" rel="noopener">Liévin et al. &#8599;</a></div>
+      </div>
+      <div class="vcol">
+        <div class="varea"><span class="vval">81.1%</span><i class="vbar" style="height:81.1%"></i></div>
+        <div class="vname"><b>Amazon Nova Pro</b><span>Amazon · document analysis</span><a class="src" href="https://crfm.stanford.edu/helm/lite/latest/#/leaderboard" target="_blank" rel="noopener">Stanford HELM &#8599;</a></div>
+      </div>
+      <div class="vcol">
+        <div class="varea"><span class="vval">79.6%</span><i class="vbar" style="height:79.6%"></i></div>
+        <div class="vname"><b>Claude Haiku 4.5</b><span>Anthropic · fast seat</span><a class="src" href="https://www.vals.ai/benchmarks/medqa" target="_blank" rel="noopener">vals.ai &#8599;</a></div>
+      </div>
+      <div class="vcol human">
+        <div class="varea"><span class="vval">≈60%</span><i class="vbar" style="height:60%"></i></div>
+        <div class="vname"><b>Human passing threshold (USMLE-style)</b><span>human reference</span><a class="src" href="https://journals.plos.org/digitalhealth/article?id=10.1371/journal.pdig.0000198" target="_blank" rel="noopener">PLOS Digit. Health &#8599;</a></div>
+      </div>
+      <div class="vcol">
+        <div class="varea"><span class="vval">43.3%</span><i class="vbar" style="height:43.3%"></i></div>
+        <div class="vname"><b>Llama 4 Maverick</b><span>Meta · open-weight diversity</span><span class="vwarn">anomalously low vs its own model family on this harness — its legal score is 77.8%</span><a class="src" href="https://www.vals.ai/benchmarks/medqa" target="_blank" rel="noopener">vals.ai &#8599;</a></div>
+      </div></div></div>
+    <p class="vmiss">Not charted: <b>Amazon Nova Lite</b> (Amazon) — no published score for this exact model &middot; <b>Llama 3.3 70B</b> (Meta) — closest published sibling (Llama 3.1 70B): 84.8% <a class="src" href="https://www.vals.ai/benchmarks/medqa" target="_blank" rel="noopener">vals.ai &#8599;</a> &middot; <b>Mistral Pixtral Large</b> (Mistral (EU)) — its text backbone (Mistral Large 24.11): 76.2% <a class="src" href="https://www.vals.ai/benchmarks/medqa" target="_blank" rel="noopener">vals.ai &#8599;</a></p>
+    <h3 class="vhead">Law — LegalBench (legal reasoning) <span class="vkey"><i class="k hum"></i> human &nbsp;&nbsp; <i class="k ai"></i> AI</span></h3>
+    <div class="benchwrap"><div class="vchart">
+      <div class="vcol">
+        <div class="varea"><span class="vval">83.5%</span><i class="vbar" style="height:83.5%"></i></div>
+        <div class="vname"><b>Claude Opus 4.1</b><span>Anthropic · chairs the consensus</span><a class="src" href="https://www.vals.ai/benchmarks/legal_bench" target="_blank" rel="noopener">vals.ai &#8599;</a></div>
+      </div>
+      <div class="vcol">
+        <div class="varea"><span class="vval">82.1%</span><i class="vbar" style="height:82.1%"></i></div>
+        <div class="vname"><b>Claude Sonnet 4.6</b><span>Anthropic · senior seat</span><a class="src" href="https://www.vals.ai/benchmarks/legal_bench" target="_blank" rel="noopener">vals.ai &#8599;</a></div>
+      </div>
+      <div class="vcol">
+        <div class="varea"><span class="vval">81.2%</span><i class="vbar" style="height:81.2%"></i></div>
+        <div class="vname"><b>Claude Haiku 4.5</b><span>Anthropic · fast seat</span><a class="src" href="https://www.vals.ai/benchmarks/legal_bench" target="_blank" rel="noopener">vals.ai &#8599;</a></div>
+      </div>
+      <div class="vcol">
+        <div class="varea"><span class="vval">77.8%</span><i class="vbar" style="height:77.8%"></i></div>
+        <div class="vname"><b>Llama 4 Maverick</b><span>Meta · open-weight diversity</span><a class="src" href="https://www.vals.ai/benchmarks/legal_bench" target="_blank" rel="noopener">vals.ai &#8599;</a></div>
+      </div>
+      <div class="vcol">
+        <div class="varea"><span class="vval">77.2%</span><i class="vbar" style="height:77.2%"></i></div>
+        <div class="vname"><b>Llama 3.3 70B</b><span>Meta · independent reasoning seat</span><a class="src" href="https://www.vals.ai/models/together_meta-llama_Llama-3.3-70B-Instruct-Turbo" target="_blank" rel="noopener">vals.ai &#8599;</a></div>
+      </div>
+      <div class="vcol">
+        <div class="varea"><span class="vval">73.6%</span><i class="vbar" style="height:73.6%"></i></div>
+        <div class="vname"><b>Amazon Nova Pro</b><span>Amazon · document analysis</span><a class="src" href="https://crfm.stanford.edu/helm/lite/latest/#/leaderboard" target="_blank" rel="noopener">Stanford HELM &#8599;</a></div>
+      </div>
+      <div class="vcol human">
+        <div class="varea"><span class="vval">≈60%</span><i class="vbar" style="height:60%"></i></div>
+        <div class="vname"><b>Passing-lawyer threshold (bar exam MBE — a different test, shown for context)</b><span>human reference</span><a class="src" href="https://www.ncbex.org/exams/mbe" target="_blank" rel="noopener">NCBE &#8599;</a></div>
+      </div></div></div>
+    <p class="vmiss">Not charted: <b>Amazon Nova Lite</b> (Amazon) — no published score for this exact model &middot; <b>Mistral Pixtral Large</b> (Mistral (EU)) — no published score for this exact model</p>
+    <p class="benchprice">2 models — $25 &nbsp;·&nbsp; 5 — $49 &nbsp;·&nbsp; 10 — $99 &nbsp;·&nbsp; 12 — $249 &nbsp;·&nbsp; 15 — $499 &nbsp;·&nbsp; 18 (Maximum Council) — $999. Pick the council size below.</p>
+    <div class="panelnote"><b>What "2 / 5 / 10 / 12 / 15 / 18" means.</b> Each number is that many <b>distinct AI models</b> debating your case — different models from different vendors, never one model re-run. Councils are seated from a roster of <b>18 production AI models spanning 10 labs</b>: a smaller council takes the strongest, most vendor-diverse seats; the <b>18-model Maximum Council seats them all</b>. Every seat opens independently, the models critique each other, and <b>Claude Opus 4.1 chairs</b> the consensus.
+      <div class="roster"><span class="chip"><b>Claude Opus 4.1</b> · Anthropic</span><span class="chip"><b>Claude Sonnet 4.6</b> · Anthropic</span><span class="chip"><b>Amazon Nova Pro</b> · Amazon</span><span class="chip"><b>Llama 4 Maverick</b> · Meta</span><span class="chip"><b>Mistral Pixtral Large</b> · Mistral</span><span class="chip"><b>DeepSeek R1</b> · DeepSeek · reasoning</span><span class="chip"><b>Qwen3 32B</b> · Qwen</span><span class="chip"><b>Google Gemma 3 27B</b> · Google</span><span class="chip"><b>Claude Haiku 4.5</b> · Anthropic</span><span class="chip"><b>OpenAI gpt-oss 120B</b> · OpenAI · reasoning</span><span class="chip"><b>Z.AI GLM-4.7</b> · Z.AI</span><span class="chip"><b>Writer Palmyra X5</b> · Writer</span><span class="chip"><b>Llama 4 Scout</b> · Meta</span><span class="chip"><b>Amazon Nova Lite</b> · Amazon</span><span class="chip"><b>Claude Opus 4.8</b> · Anthropic</span><span class="chip"><b>Claude Sonnet 5</b> · Anthropic</span><span class="chip"><b>Mistral Large</b> · Mistral</span><span class="chip"><b>Llama 3.3 70B</b> · Meta</span></div>
+      <span class="rostfoot">10 vendors — Anthropic · Amazon · Meta · Mistral · DeepSeek · Qwen · Google · OpenAI · Z.AI · Writer (plus a 19th spare seat, Amazon Nova Micro). Only models with an independently published MedQA/LegalBench score are charted above — no score is invented for the rest.</span>
+    </div>
+    <p class="benchsrc">Independent published evals of the exact model versions where available — siblings labeled as such, no score invented, re-verified 2026-07-03. Official benchmarks: <a href="https://arxiv.org/abs/2009.13081" target="_blank" rel="noopener">MedQA paper</a> &middot; <a href="https://github.com/jind11/MedQA" target="_blank" rel="noopener">MedQA data</a> &middot; <a href="https://hazyresearch.stanford.edu/legalbench/" target="_blank" rel="noopener">LegalBench</a> &middot; <a href="https://arxiv.org/abs/2308.11462" target="_blank" rel="noopener">LegalBench paper</a>. Independent leaderboards: <a href="https://www.vals.ai/benchmarks/medqa" target="_blank" rel="noopener">vals.ai MedQA</a> &middot; <a href="https://www.vals.ai/benchmarks/legal_bench" target="_blank" rel="noopener">vals.ai LegalBench</a> &middot; <a href="https://crfm.stanford.edu/helm/lite/latest/#/leaderboard" target="_blank" rel="noopener">Stanford HELM</a> &middot; <a href="https://www.ncbex.org/exams/mbe" target="_blank" rel="noopener">NCBE MBE</a>. Scores move as models ship.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <span class="eyebrow">What the same look costs with humans</span>
+    <table class="cmp"><tbody><tr><td>Fee-only financial planner, comprehensive plan</td><td class="amt">$2,500 – $7,500</td></tr><tr><td>Accountant engagement to review a year of spending</td><td class="amt">$500 – $2,000</td></tr><tr><td>Wealth management</td><td class="amt">~1% of your assets, every year, forever</td></tr><tr><td>Budgeting apps (read your balance, debate nothing)</td><td class="amt">$0 – $20 / month</td></tr><tr><td>An up-to-18-model debated wealth audit of every transaction</td><td class="amt"><b>from $25</b></td></tr></tbody></table>
+    <p class="punch">The bank charged you interest to lend you your own money back. Find out exactly how much.</p>
+    <p class="punch" style="font-style:normal;font-size:.92rem;color:var(--muted)">Our system doesn't replace any of them — but it sure helps to educate you before you pay them.</p>
+  </div>
+</section>
+
+<section id="start">
+  <div class="wrap">
+    <span class="eyebrow">Start — from $25</span>
+    <h2>Put it to the council.</h2>
+    <p class="lead" style="margin-bottom:1rem">Pay first, then you'll describe your situation, <b>tell the council your country and state/province</b>, and upload documents on the next page — because <b>we store nothing</b>, your details are only ever handled in memory while the council debates, then discarded. The opinion is grounded in <b>your</b> jurisdiction's laws and guidelines, never a default. <a href="/sample-usury.html" style="color:var(--navy);font-weight:700">See a sample report first &rarr;</a></p>
+    <form id="intake">
+      <input type="hidden" name="product" value="usury">
+      <div class="fld"><label>Email — your AI Opinion PDF arrives here</label><input type="email" name="email" required placeholder="you@email.com"></div>
+      
+      <div class="fld"><label>Council size — distinct AI models</label>
+        <select name="panel">
+          <option value="2">2-model council — $25</option>
+          <option value="5" selected>5-model council — $49</option>
+          <option value="10">10-model council — $99</option>
+          <option value="12">12-model council — $249</option>
+          <option value="15">15-model council — $499</option>
+          <option value="18">18-model Maximum Council — $999</option>
+        </select>
+      </div>
+      <button class="btn" type="submit">Pay &amp; continue &rarr;</button>
+      <p class="disc"><b>Fully automated:</b> pay &rarr; upload &rarr; the AI Council’s models run on AWS Bedrock under a signed HIPAA BAA &rarr; your PDF arrives by email, usually within the hour. 100% AI, never reviewed by any human being, never used for training, and <b>never stored</b> — every copy of what you send is discarded once the PDF is delivered. Informational only — not professional advice.</p>
+    </form>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <span class="eyebrow">Straight answers</span>
+    <h2>FAQ</h2>
+    <details><summary>How do you read my statements?</summary><p>Every transaction is extracted and totaled deterministically before any AI opines — the borrowing ledger, recurring charges, category rollups, and anomalies are computed, not guessed. The council then debates what it means and what the cheaper options are. No AI is allowed to invent a number from your life; market-rate alternatives are labeled estimates.</p></details><details><summary>What are "better options"?</summary><p>For each major cost the council names the concrete cheaper substitute with its estimated saving: a cheap reliable used car bought cash instead of the financed or leased one, moving a 19.99% revolving balance to a consolidation loan at posted rates, a no-fee bank account, re-shopped insurance, cheaper equivalents for services you overpay. Real substitutions, not "spend less" platitudes.</p></details><details><summary>Is my banking data safe?</summary><p>Same as every AI Council product: your case is sent only to AWS Bedrock models under a signed HIPAA BAA, held in memory, no outside model contacted, nothing stored, never used for training. Once your PDF is delivered, every copy of your data is discarded.</p></details><details><summary>Is this financial advice?</summary><p>No. 100% AI, no human review before delivery, informational only. Bring the audit to your accountant or a fee-only planner — it makes their hour cheaper too.</p></details>
+  </div>
+</section>
+
+<footer><div class="wrap">
+  UsuryCheck &middot; an AI Council product by <a href="https://instanthpi.ai">InstantHPI</a> &middot; every purchase finances the <a href="https://instanthpi.ai/network/">Healthcare Blockchain</a> — free, verified healthcare AI for everyone &middot; <b>your case never enters the blockchain and is never seen by a physician — only the purchase price finances it</b> &middot; the only remnant is a SHA-256 fingerprint of the delivery email, kept so authenticity can always be proven &middot; 100% AI-automated, never reviewed by any human being — your report is delivered to you alone and no human receives a copy &middot; not professional advice &middot; questions: <a href="mailto:info@instanthpi.ai">info@instanthpi.ai</a> &middot; processing runs on AWS servers in the United States; nothing is stored &middot; Privacy Officer / Responsable de la protection des renseignements personnels (Loi 25): Carlos Faviel Font — <a href="mailto:info@instanthpi.ai">info@instanthpi.ai</a>
+</div></footer>
+
+<script>
+(function(){
+  var f=document.getElementById('intake');
+  f.addEventListener('submit',async function(e){
+    e.preventDefault();
+    var btn=f.querySelector('.btn');btn.disabled=true;btn.textContent='Preparing checkout…';
+    var fd=new FormData(f),body={};fd.forEach(function(v,k){body[k]=v;});
+    try{
+      var r=await fetch('/api/checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+      var j=await r.json();
+      if(j.ok&&j.url){location.href=j.url;return;}
+      alert(j.error||'Something went wrong — try again.');
+    }catch(err){alert('Network error — try again.');}
+    btn.disabled=false;btn.textContent='Pay & continue →';
+  });
+})();
+</script>
+</body></html>

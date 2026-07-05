@@ -1,0 +1,34 @@
+services:
+  - type: web
+    name: casecheck-site
+    runtime: node
+    plan: starter
+    region: oregon
+    # @sparticuz/chromium ships its own Chromium — no browser download or
+    # cache-path juggling needed. Plain npm install is enough.
+    buildCommand: npm install
+    startCommand: node server.cjs
+    healthCheckPath: /healthz
+    autoDeploy: true
+    envVars:
+      - key: CASECHECK_SITE_URL
+        sync: false      # set to the live URL once known (e.g. https://casecheck-site.onrender.com)
+      - key: CASECHECK_REVIEW_TO
+        value: info@instanthpi.ai
+      - key: STRIPE_SECRET_KEY
+        sync: false      # swap to a NEW Stripe account's key to route payouts off the garnished bank
+      - key: CASECHECK_STRIPE_WEBHOOK_SECRET
+        sync: false      # optional; payment confirmation happens via /submit session verification
+      # NO external AI keys — the entire council runs on Bedrock inside the AWS BAA.
+      - key: AWS_ACCESS_KEY_ID
+        sync: false      # instanthpi-bedrock IAM (acct 730335301855) — the whole AI Council under the AWS BAA
+      - key: AWS_SECRET_ACCESS_KEY
+        sync: false
+      - key: BEDROCK_REGION
+        value: us-east-1
+      - key: GMAIL_CFF_CLIENT_ID
+        sync: false
+      - key: GMAIL_CFF_CLIENT_SECRET
+        sync: false
+      - key: GMAIL_CFF_REFRESH_TOKEN
+        sync: false

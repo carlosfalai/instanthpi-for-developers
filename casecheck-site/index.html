@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CaseCheck — Do you have a case? AI case screening built on a clinical medical framework</title>
+<meta name="description" content="Upload what happened and your medical records. 100% AI — built on a clinical medical framework — reads them and gives you a plain-language AI opinion on whether you have a case, in minutes, for a fraction of a lawyer's fee.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Lato:wght@300;400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#1E3A8A; --navy-2:#1E40AF; --navy-ink:#152C6B;
+    --gold:#B45309; --gold-2:#92400E; --gold-soft:#FEF3E7; --gold-line:#F0C99A;
+    --bg:#F8FAFC; --surface:#FFFFFF; --ink:#0F172A; --muted:#64748B; --muted-bg:#E9EEF5;
+    --border:#CBD5E1; --border-soft:#E2E8F0; --green:#059669; --red:#DC2626;
+    --serif:'EB Garamond',Georgia,serif; --sans:'Lato',system-ui,sans-serif;
+    --sh-sm:0 1px 2px rgba(15,23,42,.06);
+    --sh:0 4px 6px -1px rgba(15,23,42,.08),0 2px 4px -2px rgba(15,23,42,.05);
+    --sh-lg:0 12px 20px -6px rgba(15,23,42,.12),0 4px 8px -4px rgba(15,23,42,.06);
+    --sh-navy:0 16px 32px -8px rgba(30,58,138,.35);
+  }
+  *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth;font-size:16px}
+  body{font-family:var(--sans);color:var(--ink);background:var(--bg);line-height:1.65;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+  a{color:inherit;text-decoration:none;transition:color .18s ease}
+  h1,h2,h3,h4{font-family:var(--serif);color:var(--navy);line-height:1.12;font-weight:600;letter-spacing:-.01em}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 28px}
+  section{padding:5.5rem 0}
+  .eyebrow{display:inline-block;font-family:var(--sans);font-size:.78rem;font-weight:900;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem}
+  .eyebrow::before{content:"";display:inline-block;width:26px;height:2px;background:var(--gold);vertical-align:middle;margin-right:10px;margin-bottom:4px}
+  .sec-head{max-width:720px;margin:0 auto 3.25rem;text-align:center}
+  .sec-head h2{font-size:clamp(2rem,4vw,2.85rem)}
+  .sec-head p{color:var(--muted);font-size:1.12rem;margin-top:.9rem}
+  .btn{display:inline-flex;align-items:center;gap:.55rem;font-family:var(--sans);font-weight:700;font-size:.97rem;border-radius:9px;padding:.82rem 1.6rem;cursor:pointer;border:2px solid transparent;transition:.18s;white-space:nowrap}
+  .btn-primary{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .btn-primary:hover{background:var(--navy-2);transform:translateY(-2px);box-shadow:var(--sh)}
+  .btn-gold{background:var(--gold);color:#fff;border-color:var(--gold)}
+  .btn-gold:hover{background:var(--gold-2);transform:translateY(-2px);box-shadow:var(--sh)}
+  .btn-ghost{background:#fff;color:var(--navy);border-color:var(--border)}
+  .btn-ghost:hover{border-color:var(--navy);background:var(--bg)}
+  .btn-lg{padding:1rem 2rem;font-size:1.05rem}
+
+  nav{position:sticky;top:0;z-index:60;background:rgba(248,250,252,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--border-soft)}
+  .nav-in{display:flex;align-items:center;justify-content:space-between;height:78px}
+  .brand{font-family:var(--serif);font-weight:700;font-size:1.6rem;color:var(--navy);letter-spacing:-.02em;display:flex;align-items:center;gap:.6rem}
+  .brand .mark{width:34px;height:34px;border-radius:8px;background:linear-gradient(150deg,var(--navy),var(--navy-ink));color:#fff;display:flex;align-items:center;justify-content:center;font-size:1rem;font-weight:700;box-shadow:var(--sh-sm)}
+  .brand .mark b{border-bottom:2px solid var(--gold);line-height:.9}
+  .nav-links{display:flex;gap:2rem;align-items:center}
+  .nav-links a{font-weight:700;font-size:.95rem;color:var(--ink);padding:.4rem 0;border-bottom:2px solid transparent}
+  .nav-links a:hover{color:var(--navy);border-bottom-color:var(--gold)}
+
+  .hero{background:var(--surface);text-align:center;padding:5.5rem 0 4.5rem;border-bottom:1px solid var(--border-soft)}
+  .hero h1{font-size:clamp(2.6rem,5.4vw,4.1rem);max-width:18ch;margin:.4rem auto 1.4rem;font-weight:700}
+  .hero h1 em{font-style:italic;color:var(--gold)}
+  .hero .lead{font-size:1.25rem;color:var(--muted);max-width:62ch;margin:0 auto 2.4rem}
+  .hero-cta{display:flex;gap:.9rem;justify-content:center;flex-wrap:wrap}
+  .badges{display:flex;gap:1.6rem;justify-content:center;flex-wrap:wrap;max-width:920px;margin:3.4rem auto 0;padding-top:2.1rem;border-top:1px solid var(--border-soft)}
+  .badge{display:flex;align-items:center;gap:.6rem;font-weight:700;font-size:.88rem;color:var(--muted)}
+  .badge svg{width:22px;height:22px;color:var(--navy);flex:none}
+
+  .buyers{background:var(--navy);color:#fff;padding:1.15rem 0}
+  .buyers .wrap{display:flex;align-items:center;justify-content:center;gap:1.4rem;flex-wrap:wrap;font-family:var(--sans);font-weight:700;font-size:.82rem;letter-spacing:.04em;text-transform:uppercase}
+  .buyers span{opacity:.92}
+  .buyers .dot{width:5px;height:5px;border-radius:50%;background:var(--gold);opacity:1}
+
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem}
+  .step{background:var(--surface);border:1px solid var(--border-soft);border-radius:14px;padding:2rem 1.6rem;box-shadow:var(--sh-sm);position:relative;transition:.18s}
+  .step:hover{box-shadow:var(--sh-lg);transform:translateY(-3px);border-color:var(--gold-line)}
+  .step .n{font-family:var(--serif);font-size:2.6rem;font-weight:700;color:var(--gold);line-height:1;margin-bottom:.7rem}
+  .step h3{font-size:1.22rem;margin-bottom:.5rem}
+  .step p{color:var(--muted);font-size:.96rem}
+
+  .soft{background:var(--surface);border-top:1px solid var(--border-soft);border-bottom:1px solid var(--border-soft)}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+  .card{background:var(--surface);border:1px solid var(--border-soft);border-radius:14px;padding:2rem;box-shadow:var(--sh-sm);transition:.18s;border-top:3px solid transparent}
+  .soft .card{background:var(--bg)}
+  .card:hover{box-shadow:var(--sh-lg);transform:translateY(-3px);border-top-color:var(--gold)}
+  .card .ico{width:48px;height:48px;border-radius:11px;background:var(--muted-bg);color:var(--navy);display:flex;align-items:center;justify-content:center;margin-bottom:1.1rem}
+  .card .ico svg{width:25px;height:25px}
+  .card h3{font-size:1.28rem;margin-bottom:.45rem}
+  .card p{color:var(--muted);font-size:.96rem;margin-bottom:1rem}
+  .tag{display:inline-block;font-family:var(--sans);font-weight:700;font-size:.82rem;color:var(--gold);background:var(--gold-soft);border:1px solid var(--gold-line);padding:.32rem .7rem;border-radius:7px}
+
+  .tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.5rem;align-items:stretch;margin-bottom:1.75rem}
+  .tier{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:2rem;display:flex;flex-direction:column;box-shadow:var(--sh-sm)}
+  .tier.feat{border:2px solid var(--navy);box-shadow:var(--sh-navy);position:relative}
+  .tier .flag{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;font-family:var(--sans);font-weight:900;font-size:.72rem;letter-spacing:.08em;padding:.35rem .9rem;border-radius:999px;white-space:nowrap}
+  .tier h3{font-size:1.4rem;margin-bottom:.3rem}
+  .tier .sub{color:var(--muted);font-size:.92rem;min-height:2.6em;margin-bottom:1.1rem}
+  .tier .amt{font-family:var(--serif);font-size:2.7rem;font-weight:700;color:var(--navy);line-height:1}
+  .tier .amt small{font-family:var(--sans);font-size:.95rem;font-weight:700;color:var(--muted)}
+  .tier ul{list-style:none;margin:1.3rem 0 1.6rem;display:flex;flex-direction:column;gap:.7rem}
+  .tier li{display:flex;gap:.6rem;font-size:.95rem;color:var(--ink);align-items:flex-start}
+  .tier li svg{flex:none;margin-top:3px;color:var(--green)}
+  .tier .btn{width:100%;justify-content:center;margin-top:auto}
+
+  .compare{overflow-x:auto}
+  table.cmp{width:100%;border-collapse:separate;border-spacing:0;min-width:680px;background:var(--surface);border:1px solid var(--border);border-radius:14px;overflow:hidden;box-shadow:var(--sh)}
+  table.cmp th,table.cmp td{padding:1.05rem 1.25rem;text-align:left;border-bottom:1px solid var(--border-soft)}
+  table.cmp thead th{font-family:var(--sans);font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:900;background:var(--bg)}
+  table.cmp thead th.us{background:var(--navy);color:#fff;font-size:.95rem;letter-spacing:0;text-transform:none;font-family:var(--serif);font-weight:600}
+  table.cmp td.cap{font-weight:700;color:var(--ink)}
+  table.cmp td.col{text-align:center;font-weight:700;color:var(--muted)}
+  table.cmp td.us{text-align:center;background:#F5F8FF;border-left:1px solid var(--gold-line);border-right:1px solid var(--gold-line)}
+  table.cmp tbody tr:last-child td{border-bottom:none}
+  table.cmp tbody tr:last-child td.us{border-bottom:3px solid var(--gold)}
+  .ck{color:var(--green)} .xx{color:#94A3B8} .pt{color:var(--gold);font-weight:700}
+
+  /* INTAKE FORM */
+  .intake{max-width:680px;margin:0 auto;background:var(--surface);border:1px solid var(--border);border-radius:16px;box-shadow:var(--sh-lg);padding:2.4rem;text-align:left}
+  .intake h3{font-size:1.5rem;margin-bottom:.3rem;text-align:center}
+  .intake .sub{color:var(--muted);text-align:center;margin-bottom:1.8rem}
+  .fld{margin-bottom:1.1rem}
+  .fld label{display:block;font-weight:700;font-size:.9rem;color:var(--ink);margin-bottom:.4rem}
+  .fld input,.fld select,.fld textarea{width:100%;font-family:var(--sans);font-size:1rem;padding:.8rem .9rem;border:1.5px solid var(--border);border-radius:9px;background:var(--bg);color:var(--ink)}
+  .fld input:focus,.fld select:focus,.fld textarea:focus{outline:none;border-color:var(--navy);background:#fff}
+  .fld textarea{min-height:120px;resize:vertical}
+  .frow{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+  .disc{font-size:.82rem;color:var(--muted);background:var(--muted-bg);border-radius:9px;padding:.85rem 1rem;margin-top:1rem;line-height:1.5}
+
+  .why{display:grid;grid-template-columns:1.05fr .95fr;gap:3.5rem;align-items:center}
+  .why h2{font-size:clamp(1.9rem,3.6vw,2.6rem);margin-bottom:1rem}
+  .why .lead{color:var(--muted);font-size:1.1rem;margin-bottom:1.8rem}
+  .feat{display:flex;gap:.95rem;margin-bottom:1.25rem}
+  .feat .fi{flex:none;width:42px;height:42px;border-radius:10px;background:var(--gold-soft);color:var(--gold);display:flex;align-items:center;justify-content:center}
+  .feat .fi svg{width:22px;height:22px}
+  .feat h4{font-family:var(--sans);font-weight:900;color:var(--ink);font-size:1.02rem;margin-bottom:.15rem}
+  .feat p{color:var(--muted);font-size:.95rem}
+  .creds{background:linear-gradient(160deg,var(--navy),var(--navy-ink));border-radius:18px;padding:2.5rem;color:#fff;box-shadow:var(--sh-navy)}
+  .creds h3{color:#fff;font-size:1.5rem;margin-bottom:.4rem}
+  .creds .cs{color:#C7D2FE;font-size:.96rem;margin-bottom:1.6rem}
+  .cred{display:flex;gap:.8rem;align-items:flex-start;padding:.85rem 0;border-top:1px solid rgba(255,255,255,.12)}
+  .cred:first-of-type{border-top:none}
+  .cred svg{flex:none;margin-top:2px;color:var(--gold-line)}
+  .cred span{color:#EEF2FF;font-size:.98rem;font-weight:400}
+  .cred b{color:#fff;font-weight:700}
+
+  .faq{max-width:820px;margin:0 auto}
+  details{background:var(--surface);border:1px solid var(--border-soft);border-radius:12px;margin-bottom:.85rem;overflow:hidden}
+  summary{cursor:pointer;padding:1.3rem 1.5rem;font-family:var(--serif);font-weight:600;font-size:1.18rem;color:var(--navy);list-style:none;display:flex;justify-content:space-between;align-items:center;gap:1rem}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";font-size:1.6rem;color:var(--gold);font-weight:300;line-height:1}
+  details[open] summary::after{content:"–"}
+  details p{padding:0 1.5rem 1.4rem;color:var(--muted);font-size:.98rem}
+
+  .cta{text-align:center;background:var(--surface);border-top:1px solid var(--border-soft)}
+  .cta h2{font-size:clamp(2rem,4vw,2.9rem);margin-bottom:.8rem}
+  .cta p{color:var(--muted);font-size:1.15rem;margin-bottom:2rem}
+
+  footer{background:var(--navy-ink);color:#C7D2FE;padding:3.5rem 0 2.2rem}
+  .foot-top{display:flex;justify-content:space-between;gap:2.5rem;flex-wrap:wrap;padding-bottom:2.2rem;border-bottom:1px solid rgba(255,255,255,.12)}
+  footer .brand{color:#fff}
+  footer .brand .mark{background:#fff;color:var(--navy)}
+  .foot-blurb{max-width:360px;color:#A5B4E0;font-size:.95rem;margin-top:.9rem}
+  .foot-c{font-size:.98rem;line-height:2}
+  .foot-c b{color:#fff;display:block;margin-bottom:.3rem;font-family:var(--sans)}
+  .foot-c a:hover{color:#fff}
+  .foot-bot{padding-top:1.6rem;font-size:.82rem;color:#8FA0CF;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.6rem}
+
+  @media(max-width:920px){
+    .nav-links{display:none}
+    .steps,.cards,.tiers,.why,.frow{grid-template-columns:1fr}
+    .why{gap:2rem}
+    section{padding:4rem 0}
+  }
+</style>
+</head>
+<body>
+
+<div style="background:#7F1D1D;color:#FEF2F2;text-align:center;padding:.5rem 1rem;font-size:.76rem;font-weight:900;letter-spacing:.06em;text-transform:uppercase">100% AI-automated services &middot; never reviewed by any human being &middot; never stored &middot; never used for training &middot; not professional advice</div>
+<div style="background:#92400E;color:#FEF3E7;text-align:center;padding:.55rem 1rem;font-size:.82rem;font-weight:700;line-height:1.5">We're building this in the open, one piece at a time. <b>Paid reports are paused right now</b> while we finish a verification step with AWS &mdash; nothing is being charged. Sample reports and info are fully available. <a href="/status" style="color:#fff;text-decoration:underline;font-weight:900">See full status &amp; a note from the founder &rarr;</a></div>
+
+<!-- shared master header (same across every product + the Healthcare Blockchain) -->
+<div style="background:#0b0e12;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:2px 4px;padding:.6rem .8rem;font-size:.82rem;font-weight:700;font-family:'Courier New',monospace">
+  <a href="https://instanthpi.ai" style="color:#F0C99A;text-decoration:none;padding:.35rem .7rem;font-weight:900;letter-spacing:.1em">&#9666; INSTANTHPI</a>
+  <a href="https://instanthpi.ai/network/" style="color:#C7D2FE;text-decoration:none;padding:.35rem .7rem">Healthcare Blockchain</a>
+  <a href="/" style="color:#fff;text-decoration:none;padding:.35rem .7rem;background:rgba(255,255,255,.12);border-radius:7px">AI Council</a>
+  <a href="https://instanthpi.ai/donations/" style="color:#C7D2FE;text-decoration:none;padding:.35rem .7rem">Donations</a>
+  <a href="https://instanthpi.ai/courses/" style="color:#C7D2FE;text-decoration:none;padding:.35rem .7rem">Courses</a>
+  <a href="https://instanthpi.ai/physicians/" style="color:#C7D2FE;text-decoration:none;padding:.35rem .7rem">For Physicians</a>
+  <a href="https://instanthpi.ai/developers/" style="color:#C7D2FE;text-decoration:none;padding:.35rem .7rem">Developers</a>
+  <a href="https://github.com/carlosfalai/free-universal-healthcare-ai" style="color:#C7D2FE;text-decoration:none;padding:.35rem .7rem">GitHub</a>
+</div>
+<div style="background:#152C6B;display:flex;flex-wrap:wrap;justify-content:center;gap:2px;padding:.5rem .8rem;font-size:.78rem;font-weight:700">
+  <a href="/" style="color:#fff;text-decoration:none;padding:.3rem .6rem;background:rgba(255,255,255,.12);border-radius:6px">CaseCheck</a>
+  <a href="/divorce" style="color:#C7D2FE;text-decoration:none;padding:.3rem .6rem">DivorceCheck</a>
+  <a href="/immortality" style="color:#C7D2FE;text-decoration:none;padding:.3rem .6rem">ImmortalityCheck</a>
+  <a href="/nutrition" style="color:#C7D2FE;text-decoration:none;padding:.3rem .6rem">NutritionCheck</a>
+  <a href="/disability" style="color:#C7D2FE;text-decoration:none;padding:.3rem .6rem">DisabilityCheck</a>
+  <a href="/marriage" style="color:#C7D2FE;text-decoration:none;padding:.3rem .6rem">MarriageCounsellingCheck</a>
+  <a href="/woman" style="color:#C7D2FE;text-decoration:none;padding:.3rem .6rem">WomanCheck $5</a>
+  <a href="/relationship" style="color:#C7D2FE;text-decoration:none;padding:.3rem .6rem">RelationshipCheck $5</a>
+  <a href="/random" style="color:#C7D2FE;text-decoration:none;padding:.3rem .6rem">RandomCheck $5</a>
+  <a href="/alpha" style="color:#C7D2FE;text-decoration:none;padding:.3rem .6rem">AlphaCheck $100</a>
+  <a href="/stacy" style="color:#C7D2FE;text-decoration:none;padding:.3rem .6rem">StacyCheck $100</a>
+</div>
+
+<nav>
+  <div class="wrap nav-in">
+    <div class="brand"><span class="mark">C<b>C</b></span>CaseCheck</div>
+    <div class="nav-links">
+      <a href="#how">How it works</a>
+      <a href="#what">What you get</a>
+      <a href="/sample-case">See a sample</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#why">Why us</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <a href="#start" class="btn btn-primary">Check my case</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow">AI case screening · an AI Council product · built on a clinical medical framework</span>
+    <h1>Do you actually have a case? <em>Find out before you pay a lawyer.</em></h1>
+    <p class="lead">Tell us what happened and upload your medical records (multiple PDFs welcome). <b>The AI Council — independent AI models, all running on AWS Bedrock under a signed HIPAA BAA, debating your case</b> — reads every page and gives you a plain-language AI opinion on whether the medicine supports a claim. <b>Fully automated: pay, the council debates, your AI Opinion PDF lands in your inbox</b> — usually within a few minutes, for a fraction of a lawyer's consult fee.</p>
+    <div class="hero-cta">
+      <a href="#start" class="btn btn-primary btn-lg">Check my case</a>
+      <a href="/sample-case" class="btn btn-ghost btn-lg">See a sample report</a>
+    </div>
+    <div class="badges">
+      <div class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 4 5v6c0 5 3.5 8 8 11 4.5-3 8-6 8-11V5z" stroke-linejoin="round"/><path d="m9 12 2 2 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg> Built on a clinical medical framework · 100% AI</div>
+      <div class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke-linecap="round"/></svg> Private &amp; confidential</div>
+      <div class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2" stroke-linecap="round" stroke-linejoin="round"/></svg> Plain-language AI opinion in minutes</div>
+      <div class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg> English &amp; French</div>
+    </div>
+  </div>
+</header>
+
+<div class="buyers">
+  <div class="wrap">
+    <span>We screen</span><span class="dot"></span>
+    <span>Car accident / injury</span><span class="dot"></span>
+    <span>Medical malpractice</span><span class="dot"></span>
+    <span>Disability &amp; work leave</span><span class="dot"></span>
+    <span>Denied insurance claim</span><span class="dot"></span>
+    <span>Workers' comp</span>
+  </div>
+</div>
+
+<!-- HOW -->
+<section id="how">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">How it works</span>
+      <h2>From "I think something went wrong" to a clear answer — in four steps</h2>
+      <p>You don't need to understand your medical records. We turn them into a straight answer you can act on.</p>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><h3>Tell us what happened</h3><p>Answer a few simple questions and upload your medical records — any size, any format. Your information is kept private and confidential.</p></div>
+      <div class="step"><div class="n">2</div><h3>AI reads everything</h3><p>Clinical AI indexes every page, builds a timeline of your care, and flags what matters to your situation.</p></div>
+      <div class="step"><div class="n">3</div><h3>AI assesses your case</h3><p>Using a clinical medical framework, the AI weighs your records against what typically supports a claim and produces a structured assessment — 100% automated, on AWS Bedrock under a signed HIPAA BAA, and never stored.</p></div>
+      <div class="step"><div class="n">4</div><h3>You get a clear AI opinion</h3><p>A plain-language report: do you likely have a case, how strong it is, and exactly what to do next — usually in a few minutes.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT YOU GET -->
+<section id="what" class="soft">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">What you get</span>
+      <h2>A real medical answer — not a guess</h2>
+      <p>Stop paying for a lawyer's hour just to be told "we'd need a doctor to look at it." Start with the medicine — read by AI, on a clinical medical framework.</p>
+    </div>
+    <div class="cards">
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18M5 8l7-5 7 5M5 8v8l7 5 7-5V8" stroke-linejoin="round"/></svg></div><h3>Case Strength Opinion</h3><p>A clear go / maybe / no read on whether the medicine in your records supports a claim — and why.</p><span class="tag">included</span></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5" stroke-linecap="round"/></svg></div><h3>Plain-language explanation</h3><p>What your records actually show, in words you understand — AI-generated on a clinical medical framework.</p><span class="tag">included</span></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3>What to do next</h3><p>Whether it's worth seeing a lawyer, what kind, and what to bring — so you don't waste a paid consult.</p><span class="tag">included</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPARISON -->
+<section id="compare">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Why this first</span>
+      <h2>The smartest first move before a lawyer</h2>
+      <p>A lawyer tells you the law. The medicine in your records is what actually decides most cases — and that's exactly what CaseCheck's AI reads, on a clinical medical framework.</p>
+    </div>
+    <div class="compare">
+      <table class="cmp">
+        <thead>
+          <tr>
+            <th>What you want to know</th>
+            <th class="us">CaseCheck</th>
+            <th>Asking a lawyer first</th>
+            <th>A free AI chatbot</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="cap">Does the <b>medicine</b> support a claim?</td><td class="us"><span class="ck">✓ AI assessment</span></td><td class="col"><span class="xx">✕ not medical</span></td><td class="col"><span class="xx">✕ no structure</span></td></tr>
+          <tr><td class="cap">Built on a clinical medical framework</td><td class="us"><span class="ck">✓</span></td><td class="col"><span class="xx">✕</span></td><td class="col"><span class="xx">✕ generic</span></td></tr>
+          <tr><td class="cap">Cost to find out</td><td class="us"><span class="ck">from $25</span></td><td class="col"><span class="pt">$300–500+/hr</span></td><td class="col"><span class="ck">free</span></td></tr>
+          <tr><td class="cap">Answer you can actually trust</td><td class="us"><span class="ck">✓</span></td><td class="col"><span class="pt">~ partial</span></td><td class="col"><span class="xx">✕</span></td></tr>
+          <tr><td class="cap">Turnaround</td><td class="us"><span class="ck">minutes</span></td><td class="col"><span class="pt">weeks for an appt</span></td><td class="col"><span class="ck">instant but unreliable</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing" class="soft">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Pricing</span>
+      <h2>Pick the size of your AI panel</h2>
+      <p>More AIs, deeper debate. Every tier includes the full AI-to-AI discussion transcript and one final plain-language document with the relevant points in your case. Pay once — no subscription.</p>
+    </div>
+    
+    <!-- THE BENCH: which AIs, their scores, click to build your panel -->
+    <div id="bench" style="margin:0 0 34px">
+      <p style="margin:0 0 12px;opacity:.85"><b>These are the actual models on the bench — with their real published scores.</b> Click a model to toggle it and see its full scorecard with the source; watch the price: <span id="benchprice" style="font-weight:800">5 selected → $49</span></p>
+      <div id="chips" style="display:flex;flex-wrap:wrap;gap:8px"></div>
+      <div id="scorecard" style="display:none;margin-top:12px;padding:12px 16px;border:1px solid rgba(127,176,105,.5);border-radius:8px;font-size:14px"></div>
+      <div style="margin-top:18px;background:#1E2A5A;border-radius:12px;padding:18px 18px 10px">
+
+      <h3 style="color:#fff;margin:.4rem 0 .6rem;font-size:1rem">Medicine — MedQA (USMLE-style) — humans and AI, side by side <span style="font-size:.7rem;font-weight:600;color:#C7D2FE;margin-left:.8rem;letter-spacing:.04em"><i style="display:inline-block;width:10px;height:10px;border-radius:2px;vertical-align:-1px;background:#F59E0B"></i> human &nbsp;&nbsp; <i style="display:inline-block;width:10px;height:10px;border-radius:2px;vertical-align:-1px;background:#60A5FA"></i> AI</span></h3>
+      <div style="overflow-x:auto"><div style="display:flex;gap:10px;align-items:stretch;min-width:720px;padding-top:6px">
+  <div style="flex:1;min-width:76px;text-align:center">
+    <div style="height:180px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;border-bottom:1px solid rgba(255,255,255,.28)">
+      <span style="font-size:.8rem;font-weight:800;color:#fff;margin-bottom:4px">92.5%</span>
+      <i style="display:block;width:68%;max-width:44px;height:92.5%;border-radius:6px 6px 0 0;background:linear-gradient(180deg,#60A5FA,#2563EB)"></i>
+    </div>
+    <div style="margin-top:8px;font-size:.66rem;line-height:1.3;color:#C7D2FE"><b style="display:block;color:#fff;font-size:.72rem">Claude Opus 4.1</b><span>Anthropic · chairs the consensus</span><span style="display:block;margin-top:3px"><a href="https://www.vals.ai/benchmarks/medqa" target="_blank" rel="noopener" style="font-size:.68rem;color:#F0C99A">vals.ai ↗</a></span></div>
+  </div>
+  <div style="flex:1;min-width:76px;text-align:center">
+    <div style="height:180px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;border-bottom:1px solid rgba(255,255,255,.28)">
+      <span style="font-size:.8rem;font-weight:800;color:#fff;margin-bottom:4px">92.1%</span>
+      <i style="display:block;width:68%;max-width:44px;height:92.1%;border-radius:6px 6px 0 0;background:linear-gradient(180deg,#60A5FA,#2563EB)"></i>
+    </div>
+    <div style="margin-top:8px;font-size:.66rem;line-height:1.3;color:#C7D2FE"><b style="display:block;color:#fff;font-size:.72rem">Claude Sonnet 4.6</b><span>Anthropic · senior seat</span><span style="display:block;margin-top:3px"><a href="https://www.vals.ai/benchmarks/medqa" target="_blank" rel="noopener" style="font-size:.68rem;color:#F0C99A">vals.ai ↗</a></span></div>
+  </div>
+  <div style="flex:1;min-width:76px;text-align:center">
+    <div style="height:180px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;border-bottom:1px solid rgba(255,255,255,.28)">
+      <span style="font-size:.8rem;font-weight:800;color:#fff;margin-bottom:4px">87%</span>
+      <i style="display:block;width:68%;max-width:44px;height:87%;border-radius:6px 6px 0 0;background:linear-gradient(180deg,#FBBF24,#D97706)"></i>
+    </div>
+    <div style="margin-top:8px;font-size:.66rem;line-height:1.3;color:#C7D2FE"><b style="display:block;color:#fff;font-size:.72rem">Expert physicians, same questions</b><span>human reference</span><span style="display:block;margin-top:3px"><a href="https://arxiv.org/abs/2207.08143" target="_blank" rel="noopener" style="font-size:.68rem;color:#F0C99A">Liévin et al. ↗</a></span></div>
+  </div>
+  <div style="flex:1;min-width:76px;text-align:center">
+    <div style="height:180px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;border-bottom:1px solid rgba(255,255,255,.28)">
+      <span style="font-size:.8rem;font-weight:800;color:#fff;margin-bottom:4px">81.1%</span>
+      <i style="display:block;width:68%;max-width:44px;height:81.1%;border-radius:6px 6px 0 0;background:linear-gradient(180deg,#60A5FA,#2563EB)"></i>
+    </div>
+    <div style="margin-top:8px;font-size:.66rem;line-height:1.3;color:#C7D2FE"><b style="display:block;color:#fff;font-size:.72rem">Amazon Nova Pro</b><span>Amazon · document analysis</span><span style="display:block;margin-top:3px"><a href="https://crfm.stanford.edu/helm/lite/latest/#/leaderboard" target="_blank" rel="noopener" style="font-size:.68rem;color:#F0C99A">Stanford HELM ↗</a></span></div>
+  </div>
+  <div style="flex:1;min-width:76px;text-align:center">
+    <div style="height:180px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;border-bottom:1px solid rgba(255,255,255,.28)">
+      <span style="font-size:.8rem;font-weight:800;color:#fff;margin-bottom:4px">79.6%</span>
+      <i style="display:block;width:68%;max-width:44px;height:79.6%;border-radius:6px 6px 0 0;background:linear-gradient(180deg,#60A5FA,#2563EB)"></i>
+    </div>
+    <div style="margin-top:8px;font-size:.66rem;line-height:1.3;color:#C7D2FE"><b style="display:block;color:#fff;font-size:.72rem">Claude Haiku 4.5</b><span>Anthropic · fast seat</span><span style="display:block;margin-top:3px"><a href="https://www.vals.ai/benchmarks/medqa" target="_blank" rel="noopener" style="font-size:.68rem;color:#F0C99A">vals.ai ↗</a></span></div>
+  </div>
+  <div style="flex:1;min-width:76px;text-align:center">
+    <div style="height:180px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;border-bottom:1px solid rgba(255,255,255,.28)">
+      <span style="font-size:.8rem;font-weight:800;color:#fff;margin-bottom:4px">≈60%</span>
+      <i style="display:block;width:68%;max-width:44px;height:60%;border-radius:6px 6px 0 0;background:linear-gradient(180deg,#FBBF24,#D97706)"></i>
+    </div>
+    <div style="margin-top:8px;font-size:.66rem;line-height:1.3;color:#C7D2FE"><b style="display:block;color:#fff;font-size:.72rem">Human passing threshold</b><span>human reference (USMLE-style pass)</span><span style="display:block;margin-top:3px"><a href="https://journals.plos.org/digitalhealth/article?id=10.1371/journal.pdig.0000198" target="_blank" rel="noopener" style="font-size:.68rem;color:#F0C99A">PLOS Digit. Health ↗</a></span></div>
+  </div>
+  <div style="flex:1;min-width:76px;text-align:center">
+    <div style="height:180px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;border-bottom:1px solid rgba(255,255,255,.28)">
+      <span style="font-size:.8rem;font-weight:800;color:#fff;margin-bottom:4px">43.3%</span>
+      <i style="display:block;width:68%;max-width:44px;height:43.3%;border-radius:6px 6px 0 0;background:linear-gradient(180deg,#60A5FA,#2563EB)"></i>
+    </div>
+    <div style="margin-top:8px;font-size:.66rem;line-height:1.3;color:#C7D2FE"><b style="display:block;color:#fff;font-size:.72rem">Llama 4 Maverick</b><span>Meta · open-weight diversity</span><span style="display:block;color:#FCA5A5;font-size:.62rem;margin-top:2px">anomalously low vs its own family on this harness</span><span style="display:block;margin-top:3px"><a href="https://www.vals.ai/benchmarks/medqa" target="_blank" rel="noopener" style="font-size:.68rem;color:#F0C99A">vals.ai ↗</a></span></div>
+  </div></div></div>
+      <p style="font-size:.72rem;color:#94A3B8;margin:.5rem 0 1.2rem">Not charted: <b>Amazon Nova Lite</b> — no published score for this exact model &middot; <b>Llama 3.3 70B</b> — closest published sibling (Llama 3.1 70B): 84.8% <a href="https://www.vals.ai/benchmarks/medqa" target="_blank" rel="noopener" style="font-size:.68rem;color:#F0C99A">vals.ai ↗</a> &middot; <b>Mistral Pixtral Large</b> — its text backbone (Mistral Large 24.11): 76.2% <a href="https://www.vals.ai/benchmarks/medqa" target="_blank" rel="noopener" style="font-size:.68rem;color:#F0C99A">vals.ai ↗</a></p>
+
+      <h3 style="color:#fff;margin:.4rem 0 .6rem;font-size:1rem">Law — LegalBench (legal reasoning) — humans and AI, side by side <span style="font-size:.7rem;font-weight:600;color:#C7D2FE;margin-left:.8rem;letter-spacing:.04em"><i style="display:inline-block;width:10px;height:10px;border-radius:2px;vertical-align:-1px;background:#F59E0B"></i> human &nbsp;&nbsp; <i style="display:inline-block;width:10px;height:10px;border-radius:2px;vertical-align:-1px;background:#60A5FA"></i> AI</span></h3>
+      <div style="overflow-x:auto"><div style="display:flex;gap:10px;align-items:stretch;min-width:720px;padding-top:6px">
+  <div style="flex:1;min-width:76px;text-align:center">
+    <div style="height:180px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;border-bottom:1px solid rgba(255,255,255,.28)">
+      <span style="font-size:.8rem;font-weight:800;color:#fff;margin-bottom:4px">83.5%</span>
+      <i style="display:block;width:68%;max-width:44px;height:83.5%;border-radius:6px 6px 0 0;background:linear-gradient(180deg,#60A5FA,#2563EB)"></i>
+    </div>
+    <div style="margin-top:8px;font-size:.66rem;line-height:1.3;color:#C7D2FE"><b style="display:block;color:#fff;font-size:.72rem">Claude Opus 4.1</b><span>Anthropic · chairs the consensus</span><span style="display:block;margin-top:3px"><a href="https://www.vals.ai/benchmarks/legal_bench" target="_blank" rel="noopener" style="font-size:.68rem;color:#F0C99A">vals.ai ↗</a></span></div>
+  </div>
+  <div style="flex:1;min-width:76px;text-align:center">
+    <div style="height:180px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;border-bottom:1px solid rgba(255,255,255,.28)">
+      <span style="font-size:.8rem;font-weight:800;color:#fff;margin-bottom:4px">82.1%</span>
+      <i style="display:block;width:68%;max-width:44px;height:82.1%;border-radius:6px 6px 0 0;background:linear-gradient(180deg,#60A5FA,#2563EB)"></i>
+    </div>
+    <div style="margin-top:8px;font-size:.66rem;line-height:1.3;color:#C7D2FE"><b style="display:block;color:#fff;font-size:.72rem">Claude Sonnet 4.6</b><span>Anthropic · senior seat</span><span style="display:block;margin-top:3px"><a href="https://www.vals.ai/benchmarks/legal_bench" target="_blank" rel="noopener" style="font-size:.68rem;color:#F0C99A">vals.ai ↗</a></span></div>
+  </div>
+  <div style="flex:1;min-width:76px;text-align:center">
+    <div style="height:180px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;border-bottom:1px solid rgba(255,255,255,.28)">
+      <span style="font-size:.8rem;font-weight:800;color:#fff;margin-bottom:4px">81.2%</span>
+      <i style="display:block;width:68%;max-width:44px;height:81.2%;border-radius:6px 6px 0 0;background:linear-gradient(180deg,#60A5FA,#2563EB)"></i>
+    </div>
+    <div style="margin-top:8px;font-size:.66rem;line-height:1.3;color:#C7D2FE"><b style="display:block;color:#fff;font-size:.72rem">Claude Haiku 4.5</b><span>Anthropic · fast seat</span><span style="display:block;margin-top:3px"><a href="https://www.vals.ai/benchmarks/legal_bench" target="_blank" rel="noopener" style="font-size:.68rem;color:#F0C99A">vals.ai ↗</a></span></div>
+  </div>
+  <div style="flex:1;min-width:76px;text-align:center">
+    <div style="height:180px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;border-bottom:1px solid rgba(255,255,255,.28)">
+      <span style="font-size:.8rem;font-weight:800;color:#fff;margin-bottom:4px">77.8%</span>
+      <i style="display:block;width:68%;max-width:44px;height:77.8%;border-radius:6px 6px 0 0;background:linear-gradient(180deg,#60A5FA,#2563EB)"></i>
+    </div>
+    <div style="margin-top:8px;font-size:.66rem;line-height:1.3;color:#C7D2FE"><b style="display:block;color:#fff;font-size:.72rem">Llama 4 Maverick</b><span>Meta · open-weight diversity</span><span style="display:block;margin-top:3px"><a href="https://www.vals.ai/benchmarks/legal_bench" target="_blank" rel="noopener" style="font-size:.68rem;color:#F0C99A">vals.ai ↗</a></span></div>
+  </div>
+  <div style="flex:1;min-width:76px;text-align:center">
+    <div style="height:180px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;border-bottom:1px solid rgba(255,255,255,.28)">
+      <span style="font-size:.8rem;font-weight:800;color:#fff;margin-bottom:4px">77.2%</span>
+      <i style="display:block;width:68%;max-width:44px;height:77.2%;border-radius:6px 6px 0 0;background:linear-gradient(180deg,#60A5FA,#2563EB)"></i>
+    </div>
+    <div style="margin-top:8px;font-size:.66rem;line-height:1.3;color:#C7D2FE"><b style="display:block;color:#fff;font-size:.72rem">Llama 3.3 70B</b><span>Meta · independent reasoning seat</span><span style="display:block;margin-top:3px"><a href="https://www.vals.ai/models/together_meta-llama_Llama-3.3-70B-Instruct-Turbo" target="_blank" rel="noopener" style="font-size:.68rem;color:#F0C99A">vals.ai ↗</a></span></div>
+  </div>
+  <div style="flex:1;min-width:76px;text-align:center">
+    <div style="height:180px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;border-bottom:1px solid rgba(255,255,255,.28)">
+      <span style="font-size:.8rem;font-weight:800;color:#fff;margin-bottom:4px">73.6%</span>
+      <i style="display:block;width:68%;max-width:44px;height:73.6%;border-radius:6px 6px 0 0;background:linear-gradient(180deg,#60A5FA,#2563EB)"></i>
+    </div>
+    <div style="margin-top:8px;font-size:.66rem;line-height:1.3;color:#C7D2FE"><b style="display:block;color:#fff;font-size:.72rem">Amazon Nova Pro</b><span>Amazon · document analysis</span><span style="display:block;margin-top:3px"><a href="https://crfm.stanford.edu/helm/lite/latest/#/leaderboard" target="_blank" rel="noopener" style="font-size:.68rem;color:#F0C99A">Stanford HELM ↗</a></span></div>
+  </div>
+  <div style="flex:1;min-width:76px;text-align:center">
+    <div style="height:180px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;border-bottom:1px solid rgba(255,255,255,.28)">
+      <span style="font-size:.8rem;font-weight:800;color:#fff;margin-bottom:4px">≈60%</span>
+      <i style="display:block;width:68%;max-width:44px;height:60%;border-radius:6px 6px 0 0;background:linear-gradient(180deg,#FBBF24,#D97706)"></i>
+    </div>
+    <div style="margin-top:8px;font-size:.66rem;line-height:1.3;color:#C7D2FE"><b style="display:block;color:#fff;font-size:.72rem">Passing-lawyer threshold</b><span>human reference (bar exam MBE — a different test, for context)</span><span style="display:block;margin-top:3px"><a href="https://www.ncbex.org/exams/mbe" target="_blank" rel="noopener" style="font-size:.68rem;color:#F0C99A">NCBE ↗</a></span></div>
+  </div></div></div>
+      <p style="font-size:.72rem;color:#94A3B8;margin:.5rem 0 1.2rem">Not charted: <b>Amazon Nova Lite</b> and <b>Mistral Pixtral Large</b> — no published legal score for these exact models</p>
+      </div>
+      <p style="margin-top:14px;font-size:13px;opacity:.75">Independent published evals of the exact model versions where available — siblings labeled as such, no score invented, re-verified 2026-07-03. Official benchmarks: <a href="https://arxiv.org/abs/2009.13081" target="_blank" rel="noopener" style="color:#92400E;font-weight:700">MedQA paper</a> · <a href="https://github.com/jind11/MedQA" target="_blank" rel="noopener" style="color:#92400E;font-weight:700">MedQA data</a> · <a href="https://hazyresearch.stanford.edu/legalbench/" target="_blank" rel="noopener" style="color:#92400E;font-weight:700">LegalBench</a> · <a href="https://arxiv.org/abs/2308.11462" target="_blank" rel="noopener" style="color:#92400E;font-weight:700">LegalBench paper</a>. Independent leaderboards: <a href="https://www.vals.ai/benchmarks/medqa" target="_blank" rel="noopener" style="color:#92400E;font-weight:700">vals.ai MedQA</a> · <a href="https://www.vals.ai/benchmarks/legal_bench" target="_blank" rel="noopener" style="color:#92400E;font-weight:700">vals.ai LegalBench</a> · <a href="https://crfm.stanford.edu/helm/lite/latest/#/leaderboard" target="_blank" rel="noopener" style="color:#92400E;font-weight:700">Stanford HELM</a> · <a href="https://www.ncbex.org/exams/mbe" target="_blank" rel="noopener" style="color:#92400E;font-weight:700">NCBE MBE</a>. <b>These are US-common-law and US-medical benchmarks — independent evals, which is exactly why this service stays triage-only.</b> It tells you whether to hire a professional; it never replaces one.</p>
+    </div>
+
+
+    <div style="margin:0 0 30px;padding:16px 20px;border:1px solid rgba(255,255,255,.18);border-radius:10px">
+      <p style="margin:0 0 8px;font-weight:800">What would this cost with a lawyer instead?</p>
+      <p style="margin:0;font-size:14px;opacity:.85">A records review by an attorney typically runs <b>$250–$500/hour</b>, and a careful read of a medical chart takes roughly <b>2–4 minutes per page</b>. That means: 100 pages ≈ <b>$1,500–$3,500</b> · 300 pages ≈ <b>$4,000–$10,000</b> · 1,000 pages ≈ <b>$12,000–$25,000</b> — before anyone tells you whether the case is even worth pursuing. Most firms won’t start without a retainer. A <b>human-led expert panel</b> (attorney + reviewing physician + medical-record analysts) runs <b>$5,000–$15,000+</b> before an opinion lands. <b>The 12-model council delivers its <b>AI Opinion</b> on the same 1,000 pages for $249 (the full 18-model Maximum Council, $999)</b> — so you only spend lawyer money when the records say it’s worth it. Our system doesn't replace any of them — but it sure helps to educate you before you pay them. (Ballpark market rates; your region varies. This is triage, not legal advice.)</p>
+    </div>
+    <div class="tiers">
+      <div class="tier">
+        <h3>2-model council</h3>
+        <div class="sub">Two distinct AI models read your records and cross-check each other.</div>
+        <div class="amt">$25</div>
+        <ul>
+          <li><svg width="18" height="18" viewBox="0 0 20 20" fill="none"><path d="M16.7 5.7 8 14.4l-4.7-4.7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> AI Opinion + summary</li>
+          <li><svg width="18" height="18" viewBox="0 0 20 20" fill="none"><path d="M16.7 5.7 8 14.4l-4.7-4.7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> The 2-model discussion transcript</li>
+          <li><svg width="18" height="18" viewBox="0 0 20 20" fill="none"><path d="M16.7 5.7 8 14.4l-4.7-4.7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> Relevant points in your case</li>
+          <li><svg width="18" height="18" viewBox="0 0 20 20" fill="none"><path d="M16.7 5.7 8 14.4l-4.7-4.7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> Up to 100 pages of records</li>
+        </ul>
+        <a href="#start" class="btn btn-ghost" data-pkg="2-model council — $25">Start with 2 models</a>
+      </div>
+      <div class="tier feat">
+        <div class="flag">MOST POPULAR</div>
+        <h3>5-model council</h3>
+        <div class="sub">Five distinct AI models debate your case in layers before one final answer.</div>
+        <div class="amt">$49</div>
+        <ul>
+          <li><svg width="18" height="18" viewBox="0 0 20 20" fill="none"><path d="M16.7 5.7 8 14.4l-4.7-4.7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> Everything in the 2-model council</li>
+          <li><svg width="18" height="18" viewBox="0 0 20 20" fill="none"><path d="M16.7 5.7 8 14.4l-4.7-4.7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> Multi-layer debate: 5 models challenge each other</li>
+          <li><svg width="18" height="18" viewBox="0 0 20 20" fill="none"><path d="M16.7 5.7 8 14.4l-4.7-4.7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> Dated timeline of your care</li>
+          <li><svg width="18" height="18" viewBox="0 0 20 20" fill="none"><path d="M16.7 5.7 8 14.4l-4.7-4.7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> What to bring to a lawyer</li>
+          <li><svg width="18" height="18" viewBox="0 0 20 20" fill="none"><path d="M16.7 5.7 8 14.4l-4.7-4.7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> Up to 300 pages of records</li>
+        </ul>
+        <a href="#start" class="btn btn-primary" data-pkg="5-model council — $49">Get the 5-model council</a>
+      </div>
+      <div class="tier">
+        <h3>10-model council</h3>
+        <div class="sub">Ten distinct AI models, deeper rounds of debate, disagreements surfaced to you.</div>
+        <div class="amt">$99</div>
+        <ul>
+          <li><svg width="18" height="18" viewBox="0 0 20 20" fill="none"><path d="M16.7 5.7 8 14.4l-4.7-4.7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> Everything in the 5-model council</li>
+          <li><svg width="18" height="18" viewBox="0 0 20 20" fill="none"><path d="M16.7 5.7 8 14.4l-4.7-4.7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> Extra debate rounds on the weak points</li>
+          <li><svg width="18" height="18" viewBox="0 0 20 20" fill="none"><path d="M16.7 5.7 8 14.4l-4.7-4.7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> Where the models agreed vs. disagreed</li>
+          <li><svg width="18" height="18" viewBox="0 0 20 20" fill="none"><path d="M16.7 5.7 8 14.4l-4.7-4.7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> Up to 600 pages of records</li>
+        </ul>
+        <a href="#start" class="btn btn-ghost" data-pkg="10-model council — $99">Get the 10-model council</a>
+      </div>
+      <div class="tier">
+        <h3>12-model council</h3>
+        <div class="sub">A deep bench with an AI-generated, lawyer-ready summary.</div>
+        <div class="amt">$249</div>
+        <ul>
+          <li><svg width="18" height="18" viewBox="0 0 20 20" fill="none"><path d="M16.7 5.7 8 14.4l-4.7-4.7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> Everything in the 10-model council</li>
+          <li><svg width="18" height="18" viewBox="0 0 20 20" fill="none"><path d="M16.7 5.7 8 14.4l-4.7-4.7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> AI-generated lawyer-ready summary</li>
+          <li><svg width="18" height="18" viewBox="0 0 20 20" fill="none"><path d="M16.7 5.7 8 14.4l-4.7-4.7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> Formatted for an attorney intake</li>
+          <li><svg width="18" height="18" viewBox="0 0 20 20" fill="none"><path d="M16.7 5.7 8 14.4l-4.7-4.7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> Up to 1,000 pages · priority processing</li>
+        </ul>
+        <a href="#start" class="btn btn-ghost" data-pkg="12-model council — $249">Get the 12-model council</a>
+      </div>
+      <div class="tier">
+        <h3>15-model council</h3>
+        <div class="sub">Fifteen distinct AI models across nearly the whole vendor roster.</div>
+        <div class="amt">$499</div>
+        <ul>
+          <li><svg width="18" height="18" viewBox="0 0 20 20" fill="none"><path d="M16.7 5.7 8 14.4l-4.7-4.7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> Everything in the 12-model council</li>
+          <li><svg width="18" height="18" viewBox="0 0 20 20" fill="none"><path d="M16.7 5.7 8 14.4l-4.7-4.7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> Wider vendor spread — more independent viewpoints</li>
+          <li><svg width="18" height="18" viewBox="0 0 20 20" fill="none"><path d="M16.7 5.7 8 14.4l-4.7-4.7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> Deeper consensus-and-dissent mapping</li>
+          <li><svg width="18" height="18" viewBox="0 0 20 20" fill="none"><path d="M16.7 5.7 8 14.4l-4.7-4.7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> Up to 1,500 pages · priority processing</li>
+        </ul>
+        <a href="#start" class="btn btn-ghost" data-pkg="15-model council — $499">Get the 15-model council</a>
+      </div>
+      <div class="tier feat">
+        <div class="flag">MAXIMUM COUNCIL</div>
+        <h3>18-model Maximum Council</h3>
+        <div class="sub">Every seat on the bench — all 18 distinct AI models, 10 vendors, debating at once.</div>
+        <div class="amt">$999</div>
+        <ul>
+          <li><svg width="18" height="18" viewBox="0 0 20 20" fill="none"><path d="M16.7 5.7 8 14.4l-4.7-4.7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> Everything in the 15-model council</li>
+          <li><svg width="18" height="18" viewBox="0 0 20 20" fill="none"><path d="M16.7 5.7 8 14.4l-4.7-4.7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> The full 18-model roster — Anthropic, Amazon, Meta, Mistral, DeepSeek, Qwen, Google, OpenAI, Z.AI, Writer</li>
+          <li><svg width="18" height="18" viewBox="0 0 20 20" fill="none"><path d="M16.7 5.7 8 14.4l-4.7-4.7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> Maximum independent viewpoints + full consensus/dissent</li>
+          <li><svg width="18" height="18" viewBox="0 0 20 20" fill="none"><path d="M16.7 5.7 8 14.4l-4.7-4.7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> Largest record sets · top priority processing</li>
+        </ul>
+        <a href="#start" class="btn btn-primary" data-pkg="18-model Maximum Council — $999">Get the Maximum Council</a>
+      </div>
+    </div>
+    <p class="sec-head" style="color:var(--muted);font-size:.85rem;max-width:760px">Flat fees. Larger or complex record sets may be quoted on intake. CaseCheck is an informational, 100% AI-generated case-strength assessment built on a clinical medical framework — it is not reviewed by a physician per case, is not legal or medical advice, and does not replace a lawyer or your own medical care.</p>
+  </div>
+</section>
+
+<!-- START / INTAKE -->
+<section id="start">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Get started</span>
+      <h2>Check your case in minutes</h2>
+      <p>Fill this in, upload your records, and the AI gets to work. You'll have your answer in minutes.</p>
+    </div>
+    <div class="intake">
+      <h3>Start my case check</h3>
+      <div class="sub">Pay first, then upload · nothing is ever stored · 100% AI</div>
+      <form id="intakeForm" onsubmit="return false">
+        <input type="hidden" name="product" value="medical">
+        <div class="fld"><label>Email — your AI Opinion PDF arrives here</label><input type="email" name="email" required placeholder="you@email.com"></div>
+        <div class="fld"><label>Council size</label>
+          <select name="panel">
+            <option value="2">2-model council — $25</option>
+            <option value="5" selected>5-model council — $49</option>
+            <option value="10">10-model council — $99</option>
+            <option value="12">12-model council — $249</option>
+            <option value="15">15-model council — $499</option>
+            <option value="18">18-model Maximum Council — $999</option>
+          </select>
+        </div>
+        <button type="submit" id="intakeSubmit" class="btn btn-primary btn-lg" style="width:100%;justify-content:center">Pay &amp; continue &rarr;</button>
+        <p id="intakeMsg" style="margin-top:1rem;font-weight:700;text-align:center"></p>
+        <div class="disc"><b>Pay first, then describe your case and upload records on the next page</b> — because <b>we store nothing</b>, your details are only handled in memory while the AI Council debates, then discarded when your PDF is sent. Every model runs on AWS Bedrock under a signed HIPAA BAA; no outside model is ever contacted; nothing is used for training. CaseCheck is an informational, <b>100% AI-generated</b> case-strength assessment, <b>never reviewed by any human being</b> — not legal or medical advice, and it does not replace a lawyer. <a href="/sample-case.html">See a sample report &rarr;</a></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section id="why" class="soft">
+  <div class="wrap why">
+    <div>
+      <span class="eyebrow">Why CaseCheck</span>
+      <h2>Built on a clinical medical framework. Powered by 100% AI.</h2>
+      <p class="lead">Generic AI gives a shapeless answer. CaseCheck runs a clinical medical framework as 100% AI — so you get a fast, structured, plain-language read on what your records actually support, affordably.</p>
+      <div class="feat"><div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 4 14h6l-1 8 9-12h-6z" stroke-linejoin="round"/></svg></div><div><h4>Clinical framework, AI-powered</h4><p>Built on established medical standards; every assessment is generated by AI — fast and consistent.</p></div></div>
+      <div class="feat"><div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke-linecap="round"/></svg></div><div><h4>Private &amp; confidential</h4><p>Your records are handled securely and only used to answer your question.</p></div></div>
+      <div class="feat"><div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div><div><h4>English &amp; French, worldwide</h4><p>Records in either language, patients anywhere — a clear answer wherever you are.</p></div></div>
+    </div>
+    <div class="creds">
+      <h3>How the AI reads your case</h3>
+      <div class="cs">Every assessment is 100% AI, produced by multiple independent AIs that cross-check each other — all running on AWS Bedrock under a signed HIPAA BAA, and nothing you send is ever stored.</div>
+      <div class="cred"><svg width="22" height="22" viewBox="0 0 20 20" fill="none"><path d="M16.7 5.7 8 14.4l-4.7-4.7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Structured medical framework</b> — built on established medical standards</span></div>
+      <div class="cred"><svg width="22" height="22" viewBox="0 0 20 20" fill="none"><path d="M16.7 5.7 8 14.4l-4.7-4.7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Multiple AIs debate your case</b> — no single-model answer</span></div>
+      <div class="cred"><svg width="22" height="22" viewBox="0 0 20 20" fill="none"><path d="M16.7 5.7 8 14.4l-4.7-4.7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>AI runs on AWS Bedrock under a signed HIPAA BAA</b> — nothing stored, no outside model contacted, never used to train AI</span></div>
+      <div class="cred"><svg width="22" height="22" viewBox="0 0 20 20" fill="none"><path d="M16.7 5.7 8 14.4l-4.7-4.7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>If the AIs disagree</b> — you're told, and pointed to a lawyer</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">FAQ</span>
+      <h2>Common questions</h2>
+    </div>
+    <div class="faq">
+      <details open><summary>Is this legal advice? Does a doctor review my case?</summary><p>No to both. CaseCheck gives you an informational, <b>100% AI-generated</b> assessment — built on a clinical medical framework, but <b>100% AI: no physician or any other human reviews it, and no human ever receives a copy</b> — of what the medicine in your records supports. It helps you decide whether, and to whom, to take your case. Only a licensed lawyer can give legal advice.</p></details>
+      <details><summary>Do I need to understand my records?</summary><p>Not at all. You just upload them and tell us what happened in your own words. The AI reads them for you and explains it plainly.</p></details>
+      <details><summary>How fast will I get my answer?</summary><p>Most case checks come back within a few minutes. Larger record sets may take a little longer; we'll tell you upfront.</p></details>
+      <details><summary>Is my information private?</summary><p>Yes. Your records are handled securely and used only to prepare your assessment. We don't share them.</p></details>
+      <details><summary>What kinds of cases do you screen?</summary><p>Injury and car accidents, medical malpractice, disability and work leave, denied insurance claims, and workers' comp. If you're not sure, just submit and we'll tell you whether it's something we can assess.</p></details>
+      <details><summary>What if I don't have a case?</summary><p>Then you've saved yourself the cost and stress of chasing a claim that won't go anywhere — that answer is worth having too. We tell you straight either way.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="contact" class="cta">
+  <div class="wrap">
+    <span class="eyebrow">Ready?</span>
+    <h2>Find out if you have a case.</h2>
+    <p>A few minutes now could save you thousands — or tell you the truth before you waste them.</p>
+    <div class="hero-cta">
+      <a href="#start" class="btn btn-primary btn-lg">Check my case</a>
+      <a href="#faq" class="btn btn-ghost btn-lg">Read the FAQ</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div>
+        <div class="brand"><span class="mark">C<b>C</b></span>CaseCheck</div>
+        <p class="foot-blurb">AI case screening, built on a clinical medical framework. Find out if you have a case — before you pay a lawyer. By ChartCounsel.</p>
+      </div>
+      <div class="foot-c">
+        <b>Contact</b>
+        Reach us through the intake form above<br>
+        Available worldwide · English &amp; French
+      </div>
+    </div>
+    <div class="foot-bot">
+      <span>© 2026 CaseCheck · Informational, 100% AI-generated case assessment — delivered to you alone; no human reviews it or receives a copy · Not legal advice · Processing runs on AWS servers in the United States; nothing is stored · Privacy Officer / Responsable de la protection des renseignements personnels (Loi 25): Carlos Faviel Font — <a href="mailto:info@instanthpi.ai" style="color:inherit">info@instanthpi.ai</a></span>
+      <span>Private &amp; confidential</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Pricing CTA -> preselect package in the intake form, then jump to it.
+document.querySelectorAll('[data-pkg]').forEach(function(a){
+  a.addEventListener('click', function(){
+    var sel = document.querySelector('#intakeForm select[name=package]');
+    if (sel) { var want=a.getAttribute('data-pkg'); for (var i=0;i<sel.options.length;i++){ if(sel.options[i].text===want){sel.selectedIndex=i;break;} } }
+  });
+});
+// Intake submit -> POST to our backend -> redirect to Stripe Checkout.
+(function(){
+  var f = document.getElementById('intakeForm'); if(!f) return;
+  f.addEventListener('submit', async function(e){
+    e.preventDefault();
+    var btn=document.getElementById('intakeSubmit'), msg=document.getElementById('intakeMsg');
+    if(!f.checkValidity()){ f.reportValidity(); return; }
+    var orig=btn.textContent; btn.disabled=true; btn.textContent='Preparing checkout…'; msg.style.color='#64748B'; msg.textContent='Taking you to secure payment…';
+    try{
+      var fd=new FormData(f),body={};fd.forEach(function(v,k){body[k]=v;});
+      var r=await fetch('/api/checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+      var j=await r.json();
+      if(!j.ok) throw new Error(j.error||'Something went wrong. Please try again.');
+      msg.style.color='#059669'; msg.textContent='✓ Taking you to secure payment…';
+      window.location.href=j.url;
+    }catch(err){
+      msg.style.color='#DC2626'; msg.textContent='✕ '+err.message;
+      btn.disabled=false; btn.textContent=orig;
+    }
+  });
+})();
+</script>
+
+<script>
+(function(){
+  var MODELS=[
+    ["Claude Opus 4.1","Anthropic \u00b7 chairs the consensus \u00b7 MedQA 92.5% \u00b7 LegalBench 83.5% (vals.ai, independent run)",1,"https://www.vals.ai/benchmarks/medqa","MedQA 92.5%"],
+    ["Claude Sonnet 4.6","Anthropic \u00b7 MedQA 92.1% \u00b7 LegalBench 82.1% (vals.ai, independent run)",1,"https://www.vals.ai/benchmarks/medqa","MedQA 92.1%"],
+    ["Claude Haiku 4.5","Anthropic \u00b7 MedQA 79.6% \u00b7 LegalBench 81.2% (vals.ai, independent run)",1,"https://www.vals.ai/benchmarks/medqa","LegalBench 81.2%"],
+    ["Amazon Nova Pro","Amazon \u00b7 MedQA 81.1% \u00b7 LegalBench 73.6% (Stanford HELM, independent run)",1,"https://crfm.stanford.edu/helm/lite/latest/#/leaderboard","MedQA 81.1%"],
+    ["Amazon Nova Lite","Amazon \u00b7 no published med/legal eval for this exact model \u2014 fast cross-check seat, never chairs",1,"","no published eval"],
+    ["Llama 4 Maverick","Meta \u00b7 LegalBench 77.8% \u00b7 MedQA 43.3% \u2014 anomalously low vs its own family on that harness (vals.ai)",0,"https://www.vals.ai/benchmarks/legal_bench","LegalBench 77.8%"],
+    ["Llama 3.3 70B","Meta \u00b7 LegalBench 77.2% (vals.ai) \u00b7 MedQA: no exact score \u2014 closest sibling Llama 3.1 70B scores 84.8%",0,"https://www.vals.ai/models/together_meta-llama_Llama-3.3-70B-Instruct-Turbo","LegalBench 77.2%"],
+    ["Mistral Pixtral Large","Mistral (EU) \u00b7 no published eval of Pixtral Large itself \u00b7 its text backbone (Mistral Large 24.11) scores MedQA 76.2%",0,"https://www.vals.ai/benchmarks/medqa","backbone 76.2%"]
+  ];
+  var sel=MODELS.map(function(m){return !!m[2]});
+  var chips=document.getElementById('chips'), price=document.getElementById('benchprice'), card=document.getElementById('scorecard');
+  if(!chips) return;
+  function tier(n){ if(n<=2) return [2,'$25','2-model council']; if(n<=5) return [5,'$49','5-model council']; if(n<=10) return [10,'$99','10-model council']; if(n<=12) return [12,'$249','12-model council']; if(n<=15) return [15,'$499','15-model council']; return [18,'$999','18-model Maximum Council']; }
+  function paint(){
+    var n=sel.filter(Boolean).length; if(n<2){ sel[0]=sel[1]=true; n=2; }
+    var t=tier(n);
+    price.textContent = n+' selected \u2192 '+t[1]+' ('+t[2]+')';
+    Array.prototype.forEach.call(chips.children,function(c,i){
+      c.style.background = sel[i] ? 'rgba(127,176,105,.18)' : 'transparent';
+      c.style.borderColor = sel[i] ? 'rgba(127,176,105,.8)' : 'rgba(30,58,138,.35)';
+    });
+  }
+  MODELS.forEach(function(m,i){
+    var b=document.createElement('button');
+    b.type='button'; b.textContent=m[0]+(m[4]?' \u00b7 '+m[4]:'');
+    b.style.cssText='cursor:pointer;padding:8px 13px;border-radius:999px;border:1px solid rgba(30,58,138,.35);background:transparent;color:inherit;font:inherit;font-size:13px';
+    b.onclick=function(){
+      sel[i]=!sel[i];
+      card.style.display='block';
+      card.innerHTML='<b>'+m[0]+'</b> \u2014 '+m[1]+(m[3]?' \u00b7 <a href="'+m[3]+'" target="_blank" rel="noopener" style="color:#92400E;font-weight:700">source \u2197</a>':'');
+      paint();
+    };
+    chips.appendChild(b);
+  });
+  paint();
+})();
+</script>
+
+</body>
+</html>

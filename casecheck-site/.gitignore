@@ -1,0 +1,6 @@
+node_modules/
+intakes/
+*.log
+.env
+.DS_Store
+.cache/

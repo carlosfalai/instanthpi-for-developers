@@ -1,0 +1,25 @@
+{
+  "name": "casecheck-site",
+  "version": "1.1.0",
+  "private": true,
+  "description": "CaseCheck + DivorceCheck — fully automated AI Opinion & Verdict. Upload records -> pay -> multi-AI panel debates the de-identified case -> the client receives their PDF by email automatically.",
+  "main": "server.cjs",
+  "scripts": {
+    "start": "node server.cjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@aws-sdk/client-bedrock": "^3.1075.0",
+    "@aws-sdk/client-bedrock-runtime": "^3.1075.0",
+    "@aws-sdk/client-sesv2": "^3.1079.0",
+    "@aws-sdk/client-sts": "^3.1075.0",
+    "@sparticuz/chromium": "^149.0.0",
+    "express": "^4.19.2",
+    "multer": "^2.2.0",
+    "pdf-parse": "^1.1.1",
+    "puppeteer-core": "^25.3.0",
+    "stripe": "^14.25.0"
+  }
+}

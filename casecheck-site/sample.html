@@ -1,0 +1,159 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sample CaseCheck report — what you receive</title>
+<meta name="description" content="A sample of the 100% AI case-strength report CaseCheck delivers — the multi-AI panel debate, medical chronology, relevant points, and one final plain-language document.">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#1E3A8A;--navy-ink:#152C6B;--gold:#B45309;--gold-2:#92400E;--gold-soft:#FEF3E7;--gold-line:#F0C99A;--bg:#F8FAFC;--surface:#fff;--ink:#0F172A;--muted:#64748B;--border:#CBD5E1;--border-soft:#E2E8F0;--green:#059669;--serif:'EB Garamond',Georgia,serif;--sans:'Lato',system-ui,sans-serif}
+*{margin:0;padding:0;box-sizing:border-box}body{font-family:var(--sans);color:var(--ink);background:var(--bg);line-height:1.6}
+h1,h2,h3,h4{font-family:var(--serif);color:var(--navy);line-height:1.15;font-weight:600}
+.wrap{max-width:880px;margin:0 auto;padding:0 24px}
+.sample-banner{background:repeating-linear-gradient(45deg,var(--gold-soft),var(--gold-soft) 14px,#fff 14px,#fff 28px);border-bottom:1px solid var(--gold-line);text-align:center;padding:.6rem 1rem;font-weight:900;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-2)}
+nav{background:rgba(248,250,252,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--border-soft);position:sticky;top:0;z-index:20}
+.nav-in{max-width:880px;margin:0 auto;padding:0 24px;height:64px;display:flex;align-items:center;justify-content:space-between}
+.brand{font-family:var(--serif);font-weight:700;font-size:1.35rem;color:var(--navy)}.back{font-weight:700;font-size:.9rem;color:var(--muted);text-decoration:none}.back:hover{color:var(--navy)}
+header.hero{background:var(--surface);border-bottom:1px solid var(--border-soft);padding:2.2rem 0}
+.eyebrow{display:inline-block;font-weight:900;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:.4rem}
+header.hero h1{font-size:clamp(1.6rem,4vw,2.2rem);margin-bottom:.5rem}
+.snap{display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem;margin-top:1.2rem}
+.snap div{background:var(--bg);border:1px solid var(--border-soft);border-radius:9px;padding:.7rem .85rem}
+.snap .k{font-size:.66rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:900}
+.snap .v{font-family:var(--serif);font-size:1.05rem;color:var(--navy);font-weight:600}
+section{padding:1.9rem 0;border-top:1px solid var(--border-soft)}
+.sec-eyebrow{display:flex;align-items:center;gap:.7rem;margin-bottom:1rem}
+.sec-eyebrow .num{width:28px;height:28px;border-radius:7px;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-weight:700;flex:none}
+.sec-eyebrow h2{font-size:1.35rem}
+.sec-eyebrow .who{margin-left:auto;font-size:.68rem;font-weight:900;letter-spacing:.05em;text-transform:uppercase;color:var(--gold);background:var(--gold-soft);border:1px solid var(--gold-line);padding:.22rem .55rem;border-radius:6px}
+.verdict{border-radius:12px;padding:1.4rem 1.6rem;color:#fff;background:linear-gradient(160deg,#B45309,#92400E)}
+.verdict .lvl{font-size:.74rem;font-weight:900;letter-spacing:.12em;text-transform:uppercase;opacity:.92}
+.verdict h3{color:#fff;font-size:1.4rem;margin:.3rem 0 .5rem}.verdict p{color:#fff;opacity:.96}
+table.chron{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--border);border-radius:10px;overflow:hidden}
+table.chron th,table.chron td{text-align:left;padding:.6rem .8rem;border-bottom:1px solid var(--border-soft);font-size:.9rem;vertical-align:top}
+table.chron th{background:var(--bg);font-size:.66rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:900}
+table.chron td.d{white-space:nowrap;font-weight:700;color:var(--navy);width:120px}table.chron td.s{color:var(--muted);font-size:.8rem;width:120px}
+table.chron tr:last-child td{border-bottom:none}
+.debate{display:flex;flex-direction:column;gap:.7rem}
+.turn{background:var(--surface);border:1px solid var(--border-soft);border-left:3px solid var(--navy);border-radius:9px;padding:.8rem 1rem}
+.turn .ai{font-family:var(--sans);font-weight:900;font-size:.72rem;text-transform:uppercase;letter-spacing:.05em;color:var(--navy);margin-bottom:.2rem;display:flex;align-items:center;gap:.5rem}
+.turn .ai .role{color:var(--muted);font-weight:700;letter-spacing:.02em;text-transform:none}
+.turn.challenge{border-left-color:var(--gold)}.turn.challenge .ai{color:var(--gold-2)}
+.turn.synth{border-left-color:var(--green)}.turn.synth .ai{color:var(--green)}
+.turn p{font-size:.93rem;color:var(--ink)}
+.opinion h4{font-family:var(--sans);font-weight:900;font-size:.74rem;text-transform:uppercase;letter-spacing:.05em;color:var(--gold);margin:1rem 0 .25rem}.opinion h4:first-child{margin-top:0}.opinion p{margin-bottom:.5rem}
+ul.clean{list-style:none;display:flex;flex-direction:column;gap:.5rem}ul.clean li{display:flex;gap:.6rem;font-size:.95rem}ul.clean li::before{content:"›";color:var(--gold);font-weight:700;flex:none}
+.legal{background:linear-gradient(160deg,var(--navy),var(--navy-ink));border-radius:12px;padding:1.5rem;color:#fff}
+.legal h3{color:#fff;margin-bottom:.2rem}.legal .ds{color:#C7D2FE;font-size:.82rem;margin-bottom:1rem}
+.legal ul{list-style:none;display:flex;flex-direction:column;gap:.6rem;margin-bottom:1rem}.legal li{display:flex;gap:.6rem;color:#EEF2FF;font-size:.94rem;align-items:flex-start}.legal li::before{content:"§";color:var(--gold-line);font-weight:700;flex:none;font-family:var(--serif)}
+.helps{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:9px;padding:.85rem 1rem;color:#fff;font-size:.92rem}.helps b{color:var(--gold-line)}
+.signoff{margin-top:1.2rem;padding-top:1rem;border-top:1px solid var(--border-soft);font-family:var(--serif);font-style:italic;font-size:1.05rem;color:var(--navy);font-weight:600}
+.disclaimer{background:var(--gold-soft);border:1px solid var(--gold-line);border-radius:9px;padding:.85rem 1.1rem;font-size:.8rem;color:var(--gold-2);margin-top:1.2rem}
+.cta{text-align:center;padding:2.4rem 0}.btn{display:inline-block;background:var(--navy);color:#fff;border-radius:9px;padding:.85rem 1.7rem;font-weight:700;text-decoration:none}
+footer{background:var(--navy-ink);color:#C7D2FE;padding:1.6rem 0;text-align:center;font-size:.85rem}footer a{color:#fff;font-weight:700;text-decoration:none}
+@media(max-width:640px){.snap{grid-template-columns:1fr 1fr}}
+</style>
+<style media="print">
+@page { margin: 11mm 10mm; }
+section, .turn, .ai, .verdict, .timeline, .kv, table, .card, .panel, .who, .doc
+  { break-inside: avoid !important; page-break-inside: avoid !important; }
+h1, h2, h3, .sec-eyebrow { break-after: avoid !important; page-break-after: avoid !important; }
+.wrap { max-width: 100% !important; }
+nav, .no-print { display: none !important; }
+</style>
+</head><body>
+<div class="sample-banner">Sample &middot; Fictional case &middot; For demonstration only &middot; No real patient data</div>
+<nav><div class="nav-in"><div class="brand">CaseCheck</div><a class="back" href="/">&larr; Back to CaseCheck</a></div></nav>
+
+<header class="hero"><div class="wrap">
+  <span class="eyebrow">100% AI case-strength assessment</span>
+  <h1>Rear-end collision — cervical disc injury with right-arm radiculopathy</h1>
+  <div class="snap">
+    <div><div class="k">Client</div><div class="v">J. D.</div></div>
+    <div><div class="k">Matter</div><div class="v" style="font-size:.92rem">Car accident / injury</div></div>
+    <div><div class="k">Region</div><div class="v" style="font-size:.92rem">Quebec, Canada</div></div>
+    <div><div class="k">Panel</div><div class="v" style="font-size:.92rem">5-AI Panel</div></div>
+  </div>
+</div></header>
+
+<div class="wrap">
+<section style="border-top:none">
+  <div class="sec-eyebrow"><div class="num">1</div><h2>Opinion</h2><span class="who">Panel consensus</span></div>
+  <div class="verdict">
+    <div class="lvl">Moderate — worth showing a lawyer</div>
+    <h3>The medicine reasonably supports a claim — but causation will be contested.</h3>
+    <p>Your records document a new C5–C6 disc protrusion with matching right-arm nerve symptoms after the collision, in someone with no prior neck complaints. That supports a real injury. The main fight will be the six-week gap before the arm symptoms were charted and pre-existing wear-and-tear on the MRI — both answerable with the right records and tests. The panel converged on this after one AI initially argued the case was weaker (see the debate below).</p>
+  </div>
+</section>
+
+<section>
+  <div class="sec-eyebrow"><div class="num">2</div><h2>How the AIs read it — the debate</h2><span class="who">5-AI panel · verbatim</span></div>
+  <div class="debate">
+    <div class="turn"><div class="ai">AI 1 <span class="role">· first read</span></div><p>New C5–C6 protrusion contacting the right C6 root, matching right-arm symptoms, no prior neck complaints on file. Temporal link to the collision is strong. My read: the medicine supports a real, causally-linked injury.</p></div>
+    <div class="turn challenge"><div class="ai">AI 2 <span class="role">· challenge</span></div><p>I'd push back. The arm symptoms weren't charted until six weeks out, and the MRI explicitly notes multilevel degeneration. A defence expert will call this pre-existing wear-and-tear, not trauma. Absent objective nerve testing, I'd rate this weaker than AI 1.</p></div>
+    <div class="turn challenge"><div class="ai">AI 3 <span class="role">· evidence check</span></div><p>Both points stand, but the day-two clinic note documents reduced range of motion and a matching mechanism. The six-week latency is common for radicular onset after a disc injury — it doesn't defeat causation, it invites an EMG to confirm it. The degeneration is a fair defence argument, not a fatal one.</p></div>
+    <div class="turn"><div class="ai">AI 4 <span class="role">· scope / safety</span></div><p>Agreed on medicine. Flagging scope: this is a strength-of-evidence read only — no diagnosis, no treatment advice, and only a lawyer can judge the legal claim. We should surface the disagreement to the client rather than paper over it.</p></div>
+    <div class="turn synth"><div class="ai">AI 5 <span class="role">· synthesis → final</span></div><p>Consensus: <b>moderate — worth pursuing</b>. Four of five weight causation as supportable; the lone dissent (AI 2) is preserved as the exact argument the other side will make. The path to resolving it is objective: EMG/nerve study + pre-accident records. That becomes the "what would strengthen your case" list below.</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-eyebrow"><div class="num">3</div><h2>Medical chronology</h2><span class="who">AI-built · from your records</span></div>
+  <table class="chron"><thead><tr><th>Date</th><th>Event</th><th>Source</th></tr></thead><tbody>
+    <tr><td class="d">2025-03-04</td><td>Rear-ended at ~40 km/h while stopped; restrained driver. Same-day neck pain and stiffness.</td><td class="s">narrative</td></tr>
+    <tr><td class="d">2025-03-06</td><td>Walk-in clinic: cervical strain, reduced range of motion; NSAIDs advised. No neuro deficit charted.</td><td class="s">records</td></tr>
+    <tr><td class="d">2025-04-15</td><td>Onset of right-arm tingling and weakness radiating to the thumb (C6 distribution).</td><td class="s">records</td></tr>
+    <tr><td class="d">2025-06-02</td><td>MRI: C5–C6 disc protrusion contacting the right C6 nerve root; multilevel degenerative change noted.</td><td class="s">records</td></tr>
+    <tr><td class="d">2025-07-10</td><td>Physiotherapy + gabapentin started; partial relief, persistent grip weakness.</td><td class="s">records</td></tr>
+  </tbody></table>
+</section>
+
+<section>
+  <div class="sec-eyebrow"><div class="num">4</div><h2>Final document — what the panel concluded</h2><span class="who">Final synthesis</span></div>
+  <div class="opinion">
+    <h4>Impression</h4><p>Post-traumatic C5–C6 disc protrusion with right C6 radiculopathy, superimposed on pre-existing but previously asymptomatic cervical degeneration.</p>
+    <h4>Analysis</h4><p>The temporal link between the collision and a new, anatomically-matched radiculopathy in a patient with no documented prior neck complaints supports causation. The defence will lean on the six-week latency to symptom documentation and the degenerative MRI findings. An EMG/nerve study and the pre-accident primary-care records would materially strengthen the causal chain.</p>
+    <h4>Prognosis (general medical information)</h4><p>Guarded for full recovery. A subset of C6 radiculopathies with persistent weakness progress to surgical consideration (anterior cervical discectomy and fusion) if conservative care plateaus.</p>
+    <h4>Anticipated future care</h4><p>Continued physiotherapy, repeat imaging, possible surgical consult and ACDF — a meaningful future-cost driver to preserve in the claim.</p>
+    <div class="signoff">Produced by a 5-AI panel on a clinical medical framework · 100% AI · no per-case physician review.</div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-eyebrow"><div class="num">5</div><h2>What would strengthen your case</h2><span class="who">Relevant points</span></div>
+  <ul class="clean">
+    <li>Pre-accident primary-care and any chiropractic records (5–10 years) confirming no prior neck complaints.</li>
+    <li>An EMG / nerve-conduction study objectively confirming active C6 radiculopathy.</li>
+    <li>The day-two walk-in clinic notes in full, to anchor an immediate post-accident baseline.</li>
+  </ul>
+</section>
+
+<section>
+  <div class="sec-eyebrow"><div class="num">6</div><h2>What to do next</h2><span class="who">Next steps</span></div>
+  <ul class="clean">
+    <li>See a personal-injury / accident lawyer promptly — claims have deadlines (in Quebec, generally 3 years), and this report is not a substitute for legal advice. Bring it and the records list above.</li>
+    <li>Ask your doctor about an EMG/nerve study; it both informs your care and helps the case.</li>
+    <li>Keep a simple symptom and work-impact diary from today forward.</li>
+  </ul>
+</section>
+
+<section>
+  <div class="sec-eyebrow"><div class="num">7</div><h2>Considerations for counsel</h2><span class="who">Decision-support</span></div>
+  <div class="legal">
+    <h3>Things a lawyer should weigh</h3>
+    <div class="ds">AI decision-support — not legal advice. The lawyer decides.</div>
+    <ul>
+      <li>The six-week latency between collision and documented radicular onset — anticipate an intervening-cause / natural-progression argument.</li>
+      <li>Whether the C5–C6 protrusion can be distinguished from the pre-existing multilevel degeneration on imaging (comparative neuroradiology).</li>
+      <li>Day-two clinic records for any subtle early neurological signs establishing baseline.</li>
+      <li>Pre-accident records to substantiate "no prior neck complaints."</li>
+      <li>The low-velocity (40 km/h) impact and whether biomechanical forces suffice for acute structural injury.</li>
+      <li>EMG/NCS to objectively correlate the C6 findings.</li>
+      <li>Response to conservative care to gauge likelihood and cost of future ACDF surgery.</li>
+    </ul>
+    <div class="helps"><b>How this helps:</b> A medically-sound chronology — with the panel's disagreement made explicit — lets counsel meet the latency and causation arguments head-on with objective imaging correlation and targeted expert testimony.</div>
+  </div>
+  <div class="disclaimer"><b>Sample / fictional.</b> This is a product demonstration using an invented case; it contains no real patient information. CaseCheck is an informational, 100% AI-generated case-strength assessment built on a clinical medical framework — it is not reviewed by a physician per case, is not legal or medical advice, does not create a doctor–patient relationship, and does not replace a lawyer or your own medical care.</div>
+</section>
+</div>
+
+<div class="cta"><a class="btn" href="/#start">Check my real case →</a></div>
+<footer>CaseCheck · 100% AI case screening · <a href="/">casecheck</a></footer>
+</body></html>

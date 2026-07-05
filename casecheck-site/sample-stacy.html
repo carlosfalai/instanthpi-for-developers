@@ -1,0 +1,146 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>StacyCheck — AI Opinion — Relationship patterns audit</title>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#1E3A8A;--navy-ink:#152C6B;--gold:#B45309;--gold-2:#92400E;--gold-soft:#FEF3E7;--gold-line:#F0C99A;--bg:#F8FAFC;--surface:#fff;--ink:#0F172A;--muted:#64748B;--border:#CBD5E1;--border-soft:#E2E8F0;--green:#059669;--red:#DC2626;--serif:'EB Garamond',Georgia,serif;--sans:'Lato',system-ui,sans-serif}
+*{margin:0;padding:0;box-sizing:border-box}body{font-family:var(--sans);color:var(--ink);background:var(--bg);line-height:1.6}
+h1,h2,h3,h4{font-family:var(--serif);color:var(--navy);line-height:1.15;font-weight:600}
+.wrap{max-width:880px;margin:0 auto;padding:0 24px}
+.review-banner{background:repeating-linear-gradient(45deg,#FEF3C7,#FEF3C7 14px,#fff 14px,#fff 28px);border-bottom:2px solid var(--gold-line);text-align:center;padding:.7rem 1rem;font-weight:900;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-2)}
+header.hero{background:var(--surface);border-bottom:1px solid var(--border-soft);padding:2.2rem 0}
+.brand{font-family:var(--serif);font-weight:700;font-size:1.4rem;color:var(--navy)}
+.eyebrow{display:inline-block;font-weight:900;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:1rem 0 .4rem}
+header.hero h1{font-size:clamp(1.6rem,4vw,2.2rem);margin-bottom:.5rem}
+.snap{display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem;margin-top:1.2rem}
+.snap div{background:var(--bg);border:1px solid var(--border-soft);border-radius:9px;padding:.7rem .85rem}
+.snap .k{font-size:.66rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:900}
+.snap .v{font-family:var(--serif);font-size:1.05rem;color:var(--navy);font-weight:600}
+.qline{color:var(--navy-ink);font-size:1.05rem;font-style:italic;font-family:var(--serif);border-left:3px solid var(--gold);padding-left:1rem;margin-top:1.2rem}
+.pipe{background:#EEF2FF;border:1px solid #C7D2FE;border-radius:10px;padding:.8rem 1rem;margin-top:1.1rem;font-size:.82rem;color:#3730A3}
+.pipe b{color:#1E3A8A}
+section{padding:1.9rem 0;border-top:1px solid var(--border-soft)}
+.sec-eyebrow{display:flex;align-items:center;gap:.7rem;margin-bottom:1rem}
+.sec-eyebrow .num{width:28px;height:28px;border-radius:7px;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-weight:700;flex:none}
+.sec-eyebrow h2{font-size:1.35rem}
+.sec-eyebrow .who{margin-left:auto;font-size:.68rem;font-weight:900;letter-spacing:.05em;text-transform:uppercase;color:var(--gold);background:var(--gold-soft);border:1px solid var(--gold-line);padding:.22rem .55rem;border-radius:6px}
+.verdict{border-radius:12px;padding:1.4rem 1.6rem;color:#fff}
+.verdict.v-strong{background:linear-gradient(160deg,#047857,#065F46)}
+.verdict.v-moderate{background:linear-gradient(160deg,#B45309,#92400E)}
+.verdict.v-weak{background:linear-gradient(160deg,#B91C1C,#7F1D1D)}
+.verdict.v-insuff{background:linear-gradient(160deg,#475569,#334155)}
+.verdict .lvl{font-size:.74rem;font-weight:900;letter-spacing:.12em;text-transform:uppercase;opacity:.92}
+.verdict h3{color:#fff;font-size:1.4rem;margin:.3rem 0 .5rem}.verdict p{color:#fff;opacity:.96}
+table.chron,table.deb{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--border);border-radius:10px;overflow:hidden}
+table.chron th,table.chron td,table.deb th,table.deb td{text-align:left;padding:.6rem .8rem;border-bottom:1px solid var(--border-soft);font-size:.9rem;vertical-align:top}
+table.chron th,table.deb th{background:var(--bg);font-size:.66rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:900}
+table.chron td.d,table.deb td.d{white-space:nowrap;font-weight:700;color:var(--navy);width:120px}table.chron td.s{color:var(--muted);font-size:.8rem;width:140px}
+table.chron tr:last-child td,table.deb tr:last-child td{border-bottom:none}
+.opinion h4{font-family:var(--sans);font-weight:900;font-size:.74rem;text-transform:uppercase;letter-spacing:.05em;color:var(--gold);margin:1rem 0 .25rem}.opinion h4:first-child{margin-top:0}.opinion p{margin-bottom:.5rem}
+ul.clean{list-style:none;display:flex;flex-direction:column;gap:.5rem}ul.clean li{display:flex;gap:.6rem;font-size:.95rem}ul.clean li::before{content:"›";color:var(--gold);font-weight:700;flex:none}
+.legal{background:linear-gradient(160deg,var(--navy),var(--navy-ink));border-radius:12px;padding:1.5rem;color:#fff}
+.legal h3{color:#fff;margin-bottom:.2rem}.legal .ds{color:#C7D2FE;font-size:.82rem;margin-bottom:1rem}
+.legal ul{list-style:none;display:flex;flex-direction:column;gap:.6rem;margin-bottom:1rem}.legal li{display:flex;gap:.6rem;color:#EEF2FF;font-size:.94rem;align-items:flex-start}.legal li::before{content:"§";color:var(--gold-line);font-weight:700;flex:none;font-family:var(--serif)}
+.helps{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:9px;padding:.85rem 1rem;color:#fff;font-size:.92rem}.helps b{color:var(--gold-line)}
+.deb-note{margin-top:.9rem;font-size:.92rem}.deb-note b{color:var(--navy)}
+.signoff{margin-top:1.2rem;padding:1.1rem 1.3rem;border:1px dashed var(--gold-line);border-radius:10px;background:var(--gold-soft)}
+.signoff .lbl{font-size:.72rem;font-weight:900;text-transform:uppercase;letter-spacing:.06em;color:var(--gold-2);margin-bottom:.4rem}
+.signoff .name{font-family:var(--serif);font-style:italic;font-size:1.1rem;color:var(--navy);font-weight:600}
+.muted{color:var(--muted)}
+.disclaimer{background:var(--gold-soft);border:1px solid var(--gold-line);border-radius:9px;padding:.85rem 1.1rem;font-size:.8rem;color:var(--gold-2);margin-top:1.2rem}
+.warn{background:#FEF2F2;border:1px solid #FECACA;color:#991B1B;border-radius:9px;padding:.8rem 1rem;font-size:.85rem;margin:1rem 0}
+footer{background:var(--navy-ink);color:#C7D2FE;padding:1.6rem 0;margin-top:1.5rem;text-align:center;font-size:.85rem}
+@media(max-width:640px){.snap{grid-template-columns:1fr 1fr}}
+</style>
+<style media="print">
+@page { margin: 11mm 10mm; }
+section, .verdict, table, .snap, .pipe, .qline, .legal, .signoff, .opinion h4, ul.clean li, tr
+  { break-inside: avoid !important; page-break-inside: avoid !important; }
+h1, h2, h3, .sec-eyebrow { break-after: avoid !important; page-break-after: avoid !important; }
+.wrap { max-width: 100% !important; }
+</style></head><body>
+<div style="background:#1E3A8A;color:#fff;text-align:center;padding:8px;font-family:Lato,sans-serif;font-size:.8rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase">SAMPLE REPORT · fictional customer created for system verification · no real persons or data</div>
+<div class="review-banner">100% AI-AUTOMATED REPORT &middot; produced by the AI Council &middot; never reviewed by any human being</div>
+<header class="hero"><div class="wrap">
+  <div class="brand">StacyCheck<span style="color:var(--gold)"> · AI Council Insight & Support System</span></div>
+  <span class="eyebrow">What your conversations say about you — problems, strengths, and your support system</span>
+  <h1>Relationship patterns audit</h1>
+  <div class="snap">
+    <div><div class="k">Client</div><div class="v">Test Client Lavoie</div></div>
+    <div><div class="k">Matter</div><div class="v" style="font-size:.92rem">Full audit — problems, strengths, support system</div></div>
+    <div><div class="k">Region</div><div class="v" style="font-size:.92rem">Quebec, Canada</div></div>
+    <div><div class="k">Package</div><div class="v" style="font-size:.92rem">StacyCheck — full-corpus analysis</div></div>
+  </div>
+  <div class="qline">What do these three conversations say about me, and what should my support system look like?</div>
+  <div class="pipe"><b>Private by design:</b> every AI model ran on AWS Bedrock under a signed HIPAA BAA — no outside model was contacted, nothing was stored, and none of this is used for training. Council: <b>Claude Sonnet 4.6 · Amazon Nova Pro · Llama 4 Maverick · Claude Opus 4.1 · Mistral Pixtral Large · Amazon Nova Lite · Llama 3.3 70B</b>. Chair: <b>Claude Opus 4.1</b>.</div>
+  
+</div></header>
+
+<div class="wrap">
+<section style="border-top:none">
+  <div class="sec-eyebrow"><div class="num">1</div><h2>Opinion</h2><span class="who">Panel consensus</span></div>
+  <div class="verdict v-moderate"><div class="lvl">Moderate</div><h3>A warm, capable woman whose genuine strengths get suppressed by anxiety-driven self-erasure in attachment contexts.</h3><p>The text reveals context-dependent self-worth: fully confident with intellectual equals (Convo 3), but systematically overriding her own needs when attachment anxiety activates (Convos 1-2). She has the baseline capacity for healthy relating but abandons it under relational pressure.</p></div>
+</section>
+
+<section>
+  <div class="sec-eyebrow"><div class="num">2</div><h2>The arc across your conversations</h2><span class="who">Panel consensus</span></div>
+  <table class="chron"><thead><tr><th>Date</th><th>Event</th><th>Source</th></tr></thead><tbody><tr><td class="d"></td><td>Dating 2 months: Declines late visit citing early presentation, then immediately reverses without pressure: 'I mean I could come for a bit if you want? I'll just be tired but it's fine'</td><td class="s">the conversations</td></tr><tr><td class="d"></td><td>Partner goes silent 3 days; she assumes fault: 'did I do something?'</td><td class="s">the conversations</td></tr><tr><td class="d"></td><td>Partner gives minimal effort ('maybe sunday'); she absorbs all planning: 'I'll book the thing and text you the details'</td><td class="s">the conversations</td></tr><tr><td class="d"></td><td>Cancels sister plans to cover friend's shift: 'I had plans with my sister but… ok, family thing can move'</td><td class="s">the conversations</td></tr><tr><td class="d"></td><td>Creates birthday spreadsheet, offers deposit for friend while doing all logistics</td><td class="s">the conversations</td></tr><tr><td class="d"></td><td>Friend validates concern about partner ('you deserve so much better'); she deflects: 'I know, I know. but he's different in person I swear. anyway!'</td><td class="s">the conversations</td></tr><tr><td class="d"></td><td>Book club: Engages as intellectual equal with wit, boundaries, reciprocal tone throughout</td><td class="s">the conversations</td></tr><tr><td class="d"></td><td>Sets light condition confidently: 'Coffee works — Thursday before club?'</td><td class="s">the conversations</td></tr></tbody></table>
+</section>
+
+<section>
+  <div class="sec-eyebrow"><div class="num">3</div><h2>AI Council insight</h2><span class="who">AI Council consensus</span></div>
+  <div class="opinion">
+    <h4>The honest picture</h4><p>She comes across as genuinely warm, intelligent, and capable — someone who makes others feel valued through thoughtful gestures and emotional availability. But underneath runs a concerning pattern: she systematically abandons her stated needs the moment she senses withdrawal or indifference from someone she's attached to.</p>
+    <h4>Your patterns — problems and strengths, with the receipts</h4><p>PROBLEMS: Self-reversal under no external pressure ('I'll just be tired but it's fine' after his neutral 'ok np'). Takes responsibility for others' behavior ('did I do something?' after 3-day silence). Deflects valid grievances with humor ('die probably 😂'). Over-invests in low-reciprocity dynamics (planning dates, funding birthdays, covering shifts while receiving minimal effort). STRENGTHS: Intellectual confidence when respected ('Your point... changed how I read the whole ending'/'Ha! I don't give spoilers for free'). Natural wit and playfulness. Genuine care for others. Self-awareness exists ('am I crazy?'/'I know, I know') but gets overridden.</p>
+    <h4>Where things go on the current path</h4><p>Without intervention, she'll likely cycle through relationships where her warmth attracts initial interest but her anxiety-driven accommodation teaches others she requires minimal investment. The gap between her baseline self (Convo 3) and her anxious self (Convos 1-2) will widen, creating increasing resentment she'll continue to suppress.</p>
+    <h4>Your support system — numbered</h4><p>1. Install a 24-hour pause before reversing any 'no' — if you decline something, sleep on it before changing your mind. 2. When someone goes silent, wait exactly as long as they did before reaching out (3 days = 3 days). 3. Match investment levels — if they offer 'maybe sunday,' you offer equal vagueness, not full planning. 4. Create a 'deflection journal' — every time you use humor to dodge a feeling, write the real feeling down instead. 5. Practice this phrase: 'I need to check my schedule and get back to you' for any request involving your time/money. 6. Before accommodating someone, ask: 'Would I expect them to do this for me?' If no, reconsider. 7. Keep screenshots of Convo 3 as your baseline — that's you when anxiety isn't driving.</p>
+  </div>
+  <div class="signoff"><div class="lbl">How this opinion was produced</div>
+    <div class="name">100% AI — you asked the AI Council for its opinion. Independent AI models, all running on AWS Bedrock under a signed HIPAA BAA, debated the facts and a chair model wrote this consensus. No human reviewed it before delivery; nothing was stored; no outside model was contacted.</div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-eyebrow"><div class="num">4</div><h2>What would sharpen the read</h2><span class="who">Panel</span></div>
+  <ul class="clean"><li>Duration of friendship with best friend</li><li>Previous relationship patterns</li><li>Family dynamics context</li></ul>
+</section>
+
+<section>
+  <div class="sec-eyebrow"><div class="num">5</div><h2>What you should do next</h2><span class="who">Panel</span></div>
+  <ul class="clean"><li>Track pattern frequency over 2 weeks</li><li>Notice physical sensations when self-reversing</li><li>Document moments of genuine reciprocity</li></ul>
+</section>
+
+<section>
+  <div class="sec-eyebrow"><div class="num">6</div><h2>Questions to open the discussion with a specialist</h2><span class="who">Bring these with you</span></div>
+  <div class="disclaimer" style="margin:0 0 1rem"><b>Our system doesn't replace the specialist — it prepares you for them.</b> Walk in with these and the meeting starts at the deep end.</div>
+  <ul class="clean"><li>When you reversed your 'no' about the late visit, what specific fear came up in that moment?</li><li>How long have you been the organizer/planner in your friendships, and who modeled that role for you growing up?</li><li>What would actually happen if you matched his energy and didn't plan the Sunday date?</li><li>When your friend said 'you deserve better,' what made you redirect to defending him instead of exploring that?</li><li>How did you learn that being needed equals being valued?</li><li>What's different about book club guy that let you be playful instead of accommodating?</li><li>If your sister saw these conversations, what would worry her most?</li></ul>
+</section>
+
+<section>
+  <div class="sec-eyebrow"><div class="num">7</div><h2>Worth weighing</h2><span class="who">Panel</span></div>
+  <div class="legal">
+    <h3>Before you change anything</h3>
+    <div class="ds">Decision-support — not legal advice. The lawyer decides.</div>
+    <ul><li>Your warmth and care are genuine strengths — the goal isn't to become less giving but to ensure you're giving from fullness, not anxiety</li><li>The friend may not realize the imbalance; addressing it doesn't require confrontation</li><li>Small boundary experiments are safer than dramatic changes</li></ul>
+    <div class="helps"><b>How this helps:</b> This audit reveals your core pattern: anxiety-triggered self-abandonment in attachment contexts, not global low self-worth. Knowing the specific trigger (attachment anxiety, not general weakness) means you can install targeted circuit-breakers rather than trying to rebuild your entire personality.</div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-eyebrow"><div class="num">8</div><h2>The AI Council — the debate</h2><span class="who">Claude Sonnet 4.6 · Amazon Nova Pro · Llama 4 Maverick · Claude Opus 4.1 · Mistral Pixtral Large · Amazon Nova Lite · Llama 3.3 70B</span></div>
+  <table class="deb"><thead><tr><th>Expert</th><th>Opening position</th><th>After discussion</th></tr></thead><tbody><tr><td class="d" style="width:150px">Claude Sonnet 4.6</td><td>Moderate — A warm, capable woman whose genuine strengths are being quietly eroded by a pattern of self-erasure in low-reciprocity relationships.</td><td>Moderate — A warm, capable woman with context-dependent self-worth: fully herself when stakes are low, systematically self-erasing when attachment anxiety is activated.</td></tr><tr><td class="d" style="width:150px">Amazon Nova Pro</td><td>Moderate — Balanced strengths and weaknesses with room for improvement.</td><td>Moderate — Balanced strengths and weaknesses with room for improvement.</td></tr><tr><td class="d" style="width:150px">Llama 4 Maverick</td><td>Moderate — The client shows a mix of assertive and people-pleasing communication patterns</td><td>Moderate — The client demonstrates a complex mix of people-pleasing and assertive communication patterns</td></tr><tr><td class="d" style="width:150px">Claude Opus 4.1</td><td>Weak — Pattern of self-abandonment in relationships while showing capacity for healthier dynamics when respected.</td><td>Weak — Severe pattern of self-abandonment triggered by withdrawal, with intact self-worth only when actively validated.</td></tr><tr><td class="d" style="width:150px">Mistral Pixtral Large</td><td>Moderate — A thoughtful and generous communicator with strong relationship-building skills, but tendencies to over-accommodate and overlook her own needs.</td><td>Moderate — A warm and capable communicator with situational self-erasure tendencies and a strong capacity for healthier dynamics.</td></tr><tr><td class="d" style="width:150px">Amazon Nova Lite</td><td>Moderate — Moderate balance of strengths and areas for improvement</td><td>Moderate — Moderate balance of strengths and areas for improvement</td></tr><tr><td class="d" style="width:150px">Llama 3.3 70B</td><td>Moderate — The client's conversations reveal a mix of self-worth signals, people-pleasing tendencies, and healthy interactions, indicating a moderate level of self-awareness and communication skills.</td><td>Moderate — The client's conversations reveal a complex mix of self-worth signals, people-pleasing tendencies, and healthy interactions, indicating a moderate level of self-awareness and communication skills</td></tr></tbody></table>
+  <div class="deb-note"><b>Consensus:</b> Council agreed: Context-dependent self-worth (strong in low-stakes, collapses under attachment anxiety). Self-reversal is internally driven, not externally pressured. Pattern of absorbing all relational labor. Convo 3 shows genuine baseline capacity. Deflection via humor masks valid grievances.</div>
+  <div class="deb-note"><b>Dissent:</b> Opus rated 'Weak' vs others' 'Moderate' — I ruled Moderate because Convo 3 demonstrates sustained confidence. Some saw friend dynamic as purely positive; I agreed with Sonnet that it subtly reinforces rescuer role. Disagreement on whether book club confidence is sustainable; I ruled it's unproven but promising.</div>
+  <div class="deb-note"><b>How the debate evolved:</b> Sonnet's observation that self-reversal is internally driven shifted the focus from boundary-setting to anxiety management. Multiple analysts independently identified the 'anyway!' deflection as significant self-silencing. The panel converged on context-dependency as the key diagnostic finding.</div>
+</section>
+
+<section>
+  <div class="sec-eyebrow"><div class="num">9</div><h2>Your own account (verbatim)</h2><span class="who">Intake</span></div>
+  <div class="qline" style="margin-bottom:1rem">Your question to the AI Council: Three conversations attached — what do they say about me, and what should my support system look like?</div>
+  <div class="opinion"><p>FICTIONAL TEST CASE — three labeled conversations, both sides.</p><p>CONVO 1 (dating, 2 months):</p><p>Him: hey you up?</p><p>Me: yes! how was your day? did the meeting with your boss go ok? I was thinking about you</p><p>Him: it was fine. come over?</p><p>Me: it’s pretty late and I have my presentation at 8 tomorrow…</p><p>Him: ok np</p><p>Me: I mean I could come for a bit if you want? I’ll just be tired but it’s fine</p><p>Him: only if u want</p><p>Me: omw :)</p><p>[three days no contact]</p><p>Me: hey! haven’t heard from you — everything ok? did I do something?</p><p>Him: lol no just busy</p><p>Me: ok good!! I was worried. want to do something this weekend? I can plan it all, you don’t have to do anything</p><p>Him: maybe sunday</p><p>Me: sunday is perfect!! I’ll book the thing and text you the details</p><p>CONVO 2 (best friend):</p><p>Her: I know it’s last minute but can you take my shift Saturday? you’re the only one I trust</p><p>Me: I had plans with my sister but… ok, family thing can move. you owe me!</p><p>Her: you are LITERALLY a lifesaver</p><p>Me: haha it’s nothing. also are we still on for your birthday planning? I made a spreadsheet with three venue options with prices and I can put the deposit if money is tight this month</p><p>Her: what would I do without you</p><p>Me: die probably 😂 ok and be honest — the thing I told you about him never texting first… am I crazy?</p><p>Her: honestly you deserve so much better</p><p>Me: I know, I know. but he’s different in person I swear. anyway! venue: option 2?</p><p>CONVO 3 (guy from book club, recent):</p><p>Him: Your point about the unreliable narrator today genuinely changed how I read the whole ending. I went home and reread the last chapter.</p><p>Me: That might be the nicest thing anyone’s said to me at book club 😄 The clue is in chapter 3 — the letter scene.</p><p>Him: I found it! Okay you win. Can I buy you a coffee before next session and get more spoilers?</p><p>Me: Ha! I don’t give spoilers for free. Coffee works — Thursday before club?</p><p>Him: Thursday it is. Looking forward to it.</p><p>Me: Same :) Fair warning, I will have opinions about the new book too</p><p>Him: I would be disappointed if you didn’t</p></div>
+  <div class="disclaimer"><b>Prepared for:</b> Test Client Lavoie &middot; client@example.com &middot; submitted . Files analyzed: none.</div>
+  <div class="disclaimer"><b>Disclaimer:</b> This is AI Council advice, not expert advice: a 100% AI-generated pattern analysis of the conversations you provided, produced by AI models debating each other. It is NOT reviewed by any human before delivery, is not therapy or coaching, and no professional stands behind it. The council only knows the text you sent. If any of your conversations involve abuse or coercion, contact local support services.</div>
+  <div class="disclaimer"><b>Privacy:</b> the entire AI Council ran on AWS Bedrock under a signed HIPAA BAA — no outside model was ever contacted, your material was never stored, and none of it is used for training (ours or anyone's). Never reviewed by any human being. When this PDF reached you, every copy of your data was gone.</div>
+</section>
+</div>
+<footer>StacyCheck &middot; AI Council Insight & Support System &middot; 100% AI-automated &middot; instanthpi.ai</footer>
+</body></html>

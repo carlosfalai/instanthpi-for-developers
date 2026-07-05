@@ -1,0 +1,146 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DivorceCheck — AI Opinion — Separation agreement review</title>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#1E3A8A;--navy-ink:#152C6B;--gold:#B45309;--gold-2:#92400E;--gold-soft:#FEF3E7;--gold-line:#F0C99A;--bg:#F8FAFC;--surface:#fff;--ink:#0F172A;--muted:#64748B;--border:#CBD5E1;--border-soft:#E2E8F0;--green:#059669;--red:#DC2626;--serif:'EB Garamond',Georgia,serif;--sans:'Lato',system-ui,sans-serif}
+*{margin:0;padding:0;box-sizing:border-box}body{font-family:var(--sans);color:var(--ink);background:var(--bg);line-height:1.6}
+h1,h2,h3,h4{font-family:var(--serif);color:var(--navy);line-height:1.15;font-weight:600}
+.wrap{max-width:880px;margin:0 auto;padding:0 24px}
+.review-banner{background:repeating-linear-gradient(45deg,#FEF3C7,#FEF3C7 14px,#fff 14px,#fff 28px);border-bottom:2px solid var(--gold-line);text-align:center;padding:.7rem 1rem;font-weight:900;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-2)}
+header.hero{background:var(--surface);border-bottom:1px solid var(--border-soft);padding:2.2rem 0}
+.brand{font-family:var(--serif);font-weight:700;font-size:1.4rem;color:var(--navy)}
+.eyebrow{display:inline-block;font-weight:900;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:1rem 0 .4rem}
+header.hero h1{font-size:clamp(1.6rem,4vw,2.2rem);margin-bottom:.5rem}
+.snap{display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem;margin-top:1.2rem}
+.snap div{background:var(--bg);border:1px solid var(--border-soft);border-radius:9px;padding:.7rem .85rem}
+.snap .k{font-size:.66rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:900}
+.snap .v{font-family:var(--serif);font-size:1.05rem;color:var(--navy);font-weight:600}
+.qline{color:var(--navy-ink);font-size:1.05rem;font-style:italic;font-family:var(--serif);border-left:3px solid var(--gold);padding-left:1rem;margin-top:1.2rem}
+.pipe{background:#EEF2FF;border:1px solid #C7D2FE;border-radius:10px;padding:.8rem 1rem;margin-top:1.1rem;font-size:.82rem;color:#3730A3}
+.pipe b{color:#1E3A8A}
+section{padding:1.9rem 0;border-top:1px solid var(--border-soft)}
+.sec-eyebrow{display:flex;align-items:center;gap:.7rem;margin-bottom:1rem}
+.sec-eyebrow .num{width:28px;height:28px;border-radius:7px;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-weight:700;flex:none}
+.sec-eyebrow h2{font-size:1.35rem}
+.sec-eyebrow .who{margin-left:auto;font-size:.68rem;font-weight:900;letter-spacing:.05em;text-transform:uppercase;color:var(--gold);background:var(--gold-soft);border:1px solid var(--gold-line);padding:.22rem .55rem;border-radius:6px}
+.verdict{border-radius:12px;padding:1.4rem 1.6rem;color:#fff}
+.verdict.v-strong{background:linear-gradient(160deg,#047857,#065F46)}
+.verdict.v-moderate{background:linear-gradient(160deg,#B45309,#92400E)}
+.verdict.v-weak{background:linear-gradient(160deg,#B91C1C,#7F1D1D)}
+.verdict.v-insuff{background:linear-gradient(160deg,#475569,#334155)}
+.verdict .lvl{font-size:.74rem;font-weight:900;letter-spacing:.12em;text-transform:uppercase;opacity:.92}
+.verdict h3{color:#fff;font-size:1.4rem;margin:.3rem 0 .5rem}.verdict p{color:#fff;opacity:.96}
+table.chron,table.deb{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--border);border-radius:10px;overflow:hidden}
+table.chron th,table.chron td,table.deb th,table.deb td{text-align:left;padding:.6rem .8rem;border-bottom:1px solid var(--border-soft);font-size:.9rem;vertical-align:top}
+table.chron th,table.deb th{background:var(--bg);font-size:.66rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:900}
+table.chron td.d,table.deb td.d{white-space:nowrap;font-weight:700;color:var(--navy);width:120px}table.chron td.s{color:var(--muted);font-size:.8rem;width:140px}
+table.chron tr:last-child td,table.deb tr:last-child td{border-bottom:none}
+.opinion h4{font-family:var(--sans);font-weight:900;font-size:.74rem;text-transform:uppercase;letter-spacing:.05em;color:var(--gold);margin:1rem 0 .25rem}.opinion h4:first-child{margin-top:0}.opinion p{margin-bottom:.5rem}
+ul.clean{list-style:none;display:flex;flex-direction:column;gap:.5rem}ul.clean li{display:flex;gap:.6rem;font-size:.95rem}ul.clean li::before{content:"›";color:var(--gold);font-weight:700;flex:none}
+.legal{background:linear-gradient(160deg,var(--navy),var(--navy-ink));border-radius:12px;padding:1.5rem;color:#fff}
+.legal h3{color:#fff;margin-bottom:.2rem}.legal .ds{color:#C7D2FE;font-size:.82rem;margin-bottom:1rem}
+.legal ul{list-style:none;display:flex;flex-direction:column;gap:.6rem;margin-bottom:1rem}.legal li{display:flex;gap:.6rem;color:#EEF2FF;font-size:.94rem;align-items:flex-start}.legal li::before{content:"§";color:var(--gold-line);font-weight:700;flex:none;font-family:var(--serif)}
+.helps{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:9px;padding:.85rem 1rem;color:#fff;font-size:.92rem}.helps b{color:var(--gold-line)}
+.deb-note{margin-top:.9rem;font-size:.92rem}.deb-note b{color:var(--navy)}
+.signoff{margin-top:1.2rem;padding:1.1rem 1.3rem;border:1px dashed var(--gold-line);border-radius:10px;background:var(--gold-soft)}
+.signoff .lbl{font-size:.72rem;font-weight:900;text-transform:uppercase;letter-spacing:.06em;color:var(--gold-2);margin-bottom:.4rem}
+.signoff .name{font-family:var(--serif);font-style:italic;font-size:1.1rem;color:var(--navy);font-weight:600}
+.muted{color:var(--muted)}
+.disclaimer{background:var(--gold-soft);border:1px solid var(--gold-line);border-radius:9px;padding:.85rem 1.1rem;font-size:.8rem;color:var(--gold-2);margin-top:1.2rem}
+.warn{background:#FEF2F2;border:1px solid #FECACA;color:#991B1B;border-radius:9px;padding:.8rem 1rem;font-size:.85rem;margin:1rem 0}
+footer{background:var(--navy-ink);color:#C7D2FE;padding:1.6rem 0;margin-top:1.5rem;text-align:center;font-size:.85rem}
+@media(max-width:640px){.snap{grid-template-columns:1fr 1fr}}
+</style>
+<style media="print">
+@page { margin: 11mm 10mm; }
+section, .verdict, table, .snap, .pipe, .qline, .legal, .signoff, .opinion h4, ul.clean li, tr
+  { break-inside: avoid !important; page-break-inside: avoid !important; }
+h1, h2, h3, .sec-eyebrow { break-after: avoid !important; page-break-after: avoid !important; }
+.wrap { max-width: 100% !important; }
+</style></head><body>
+<div style="background:#1E3A8A;color:#fff;text-align:center;padding:8px;font-family:Lato,sans-serif;font-size:.8rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase">SAMPLE REPORT · fictional customer created for system verification · no real persons or data</div>
+<div class="review-banner">100% AI-AUTOMATED REPORT &middot; produced by the AI Council &middot; never reviewed by any human being</div>
+<header class="hero"><div class="wrap">
+  <div class="brand">DivorceCheck<span style="color:var(--gold)"> · AI Opinion</span></div>
+  <span class="eyebrow">100% AI divorce-position assessment</span>
+  <h1>Separation agreement review</h1>
+  <div class="snap">
+    <div><div class="k">Client</div><div class="v">Test Client Tremblay</div></div>
+    <div><div class="k">Matter</div><div class="v" style="font-size:.92rem">Review a draft separation agreement before I sign</div></div>
+    <div><div class="k">Region</div><div class="v" style="font-size:.92rem">Quebec, Canada</div></div>
+    <div><div class="k">Package</div><div class="v" style="font-size:.92rem">DivorceCheck — 5-AI Council</div></div>
+  </div>
+  <div class="qline">Should I sign this draft separation agreement that offers me $40,000 total, no spousal support, and deferred child support, or am I giving up more than Quebec rules and guidelines say I would get?</div>
+  <div class="pipe"><b>Private by design:</b> every AI model ran on AWS Bedrock under a signed HIPAA BAA — no outside model was contacted, nothing was stored, and none of this is used for training. Council: <b>Claude Sonnet 4.6 · Amazon Nova Pro · Llama 4 Maverick · Claude Opus 4.1 · Mistral Pixtral Large</b>. Chair: <b>Claude Opus 4.1</b>.</div>
+  
+</div></header>
+
+<div class="wrap">
+<section style="border-top:none">
+  <div class="sec-eyebrow"><div class="num">1</div><h2>Opinion</h2><span class="who">Panel consensus</span></div>
+  <div class="verdict v-strong"><div class="lvl">Strong</div><h3>Do not sign — the draft severely undervalues your entitlements by at least $200,000+ in property alone, plus years of support payments</h3><p>Under Quebec's mandatory family patrimony rules, you're entitled to ~$155,000 just from the home equity (half of $310,000), plus half your spouse's pension value accrued during marriage, versus the $40,000 offered. Add spousal support ($2,000-3,500/month for 6-12 years given the $88,000 income gap) and child support (~$1,900/month), and you're potentially waiving $400,000+ in total value.</p></div>
+</section>
+
+<section>
+  <div class="sec-eyebrow"><div class="num">2</div><h2>Case & financial chronology</h2><span class="who">Panel consensus</span></div>
+  <table class="chron"><thead><tr><th>Date</th><th>Event</th><th>Source</th></tr></thead><tbody><tr><td class="d">2012</td><td>Marriage begins in Quebec</td><td class="s">client narrative</td></tr><tr><td class="d">2012-2024</td><td>12-year marriage, two children born (now ages 8 and 10)</td><td class="s">client narrative</td></tr><tr><td class="d">During marriage</td><td>Spouse acquires rental condominium</td><td class="s">client narrative</td></tr><tr><td class="d">Current</td><td>Client earns $52,000 annually</td><td class="s">client narrative</td></tr><tr><td class="d">Current</td><td>Spouse earns $140,000+ (bonuses undocumented)</td><td class="s">client narrative</td></tr><tr><td class="d">Current</td><td>Family home valued at $520,000</td><td class="s">client narrative</td></tr><tr><td class="d">Current</td><td>Mortgage balance $210,000 (net equity $310,000)</td><td class="s">client narrative</td></tr><tr><td class="d">Current</td><td>Spouse has employer pension from before/during marriage</td><td class="s">client narrative</td></tr><tr><td class="d">2024</td><td>Draft agreement offers: $40,000 lump sum, no spousal support, child support 'to be reviewed later'</td><td class="s">draft separation agreement</td></tr><tr><td class="d">2024</td><td>Draft assigns family home and rental condo entirely to spouse</td><td class="s">draft separation agreement</td></tr><tr><td class="d">2024</td><td>Draft waives all family patrimony claims beyond $40,000</td><td class="s">draft separation agreement</td></tr></tbody></table>
+</section>
+
+<section>
+  <div class="sec-eyebrow"><div class="num">3</div><h2>Panel opinion</h2><span class="who">AI Council consensus</span></div>
+  <div class="opinion">
+    <h4>Impression</h4><p>The draft agreement is dramatically unfair and likely unenforceable on several grounds</p>
+    <h4>Analysis — property, support, parenting</h4><p>PROPERTY: Family patrimony (arts. 414-426 CCQ) mandates 50/50 division of family residence ($155,000 your share), spouse's pension accrued during marriage (requires actuarial valuation), and any RRSPs accumulated during marriage. Rental condo subject to acquests regime unless marriage contract exists. Total property entitlement likely $200,000+. SPOUSAL SUPPORT: SSAG range for 12-year marriage with $88,000 income gap: $2,000-3,500/month for 6-12 years. CHILD SUPPORT: Quebec tables at $140,000 for 2 children: ~$1,900/month mandatory, cannot be deferred.</p>
+    <h4>Realistic outcome range</h4><p>If litigated: court would likely award $155,000+ for home equity, half pension value, $2,000-3,500/month spousal support for 6-12 years, $1,900/month child support. If negotiated properly: settlement in $250,000-350,000 range plus ongoing support.</p>
+    <h4>The costs ahead: contested vs negotiated vs uncontested</h4><p>Contested divorce: $25,000-50,000 legal fees, 12-18 months. Negotiated settlement with proper disclosure: $10,000-15,000, 3-6 months. Current draft if signed: saves fees now but forfeits $300,000+ in entitlements.</p>
+  </div>
+  <div class="signoff"><div class="lbl">How this opinion was produced</div>
+    <div class="name">100% AI — you asked the AI Council for its opinion. Independent AI models, all running on AWS Bedrock under a signed HIPAA BAA, debated the facts and a chair model wrote this consensus. No human reviewed it before delivery; nothing was stored; no outside model was contacted.</div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-eyebrow"><div class="num">4</div><h2>Documents that would strengthen your position</h2><span class="who">Panel</span></div>
+  <ul class="clean"><li>Spouse's pension statements and actuarial valuation for marriage period</li><li>Spouse's actual income including bonuses (T4s, pay stubs, corporate records)</li><li>Marriage contract if any (determines acquests vs separation regime)</li><li>Rental condo purchase price, current value, mortgage balance</li><li>Both parties' RRSP/TFSA statements</li></ul>
+</section>
+
+<section>
+  <div class="sec-eyebrow"><div class="num">5</div><h2>What you should do next</h2><span class="who">Panel</span></div>
+  <ul class="clean"><li>Do NOT sign the current draft</li><li>Retain independent Quebec family lawyer immediately</li><li>Demand full financial disclosure including pension valuation</li><li>Calculate actual child support per Quebec guidelines</li><li>Negotiate based on true asset values and income</li></ul>
+</section>
+
+<section>
+  <div class="sec-eyebrow"><div class="num">6</div><h2>Questions to open the discussion with a specialist</h2><span class="who">Bring these with you</span></div>
+  <div class="disclaimer" style="margin:0 0 1rem"><b>Our system doesn't replace the specialist — it prepares you for them.</b> Walk in with these and the meeting starts at the deep end.</div>
+  <ul class="clean"><li>What is the actuarial commuted value of my spouse's pension for the 12 years we were married?</li><li>Can we impute my spouse's bonuses as income for support if they're paid through a corporation or deferred?</li><li>Did we sign a marriage contract opting out of acquests, and does that affect the rental condo division?</li><li>How do we enforce immediate child support given Quebec's guidelines show ~$1,900/month owed?</li><li>What evidence would I need to set aside this agreement if I've already signed it?</li><li>Can my spouse's lawyer be reported for proposing an agreement that violates family patrimony rules?</li><li>Should we get a forensic accountant to trace the undocumented bonuses before negotiating?</li></ul>
+</section>
+
+<section>
+  <div class="sec-eyebrow"><div class="num">7</div><h2>Considerations for your family lawyer</h2><span class="who">Panel</span></div>
+  <div class="legal">
+    <h3>Things a family lawyer should weigh</h3>
+    <div class="ds">Decision-support — not legal advice. The lawyer decides.</div>
+    <ul><li>Client's stated desire to 'get out' creates settlement pressure but signing now forfeits massive entitlements</li><li>Spouse's undocumented bonuses suggest potential income hiding requiring forensic review</li><li>Signed agreements are very difficult to overturn in Quebec absent fraud or duress</li><li>Family patrimony rights cannot be waived by contract under Quebec law</li></ul>
+    <div class="helps"><b>How this helps:</b> This analysis quantifies what you're actually waiving — over $300,000 in property and support — versus the $40,000 offered. It provides concrete numbers for negotiation and identifies the legal violations that make the current draft unenforceable.</div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-eyebrow"><div class="num">8</div><h2>The AI Council — the debate</h2><span class="who">Claude Sonnet 4.6 · Amazon Nova Pro · Llama 4 Maverick · Claude Opus 4.1 · Mistral Pixtral Large</span></div>
+  <table class="deb"><thead><tr><th>Expert</th><th>Opening position</th><th>After discussion</th></tr></thead><tbody><tr><td class="d" style="width:150px">Claude Sonnet 4.6</td><td>Strong — This draft agreement appears to significantly undervalue the client's entitlements under Quebec's mandatory family patrimony rules and applicable support guidelines.</td><td>Strong — The draft agreement severely undervalues the client's entitlements under Quebec's mandatory family patrimony regime and support guidelines; the client must not sign without independent legal counsel, full financial disclosure, and actuarial pension valuation.</td></tr><tr><td class="d" style="width:150px">Amazon Nova Pro</td><td>Strong — The draft agreement appears to be unfavorable to [[NAME_1]] based on Quebec's family law principles.</td><td>Strong — The draft agreement appears significantly unfavorable to [[NAME_1]] based on Quebec's family law principles.</td></tr><tr><td class="d" style="width:150px">Llama 4 Maverick</td><td>Weak — The draft agreement likely undervalues [[NAME_1]]'s entitlements under Quebec law.</td><td>Strong — The draft agreement severely undervalues [[NAME_1]]'s entitlements under Quebec law.</td></tr><tr><td class="d" style="width:150px">Claude Opus 4.1</td><td>Strong — The draft agreement severely undervalues your entitlements under Quebec's family patrimony regime and support guidelines.</td><td>Strong — The draft agreement severely undervalues entitlements by at least $200,000+ and violates mandatory Quebec family law provisions.</td></tr><tr><td class="d" style="width:150px">Mistral Pixtral Large</td><td>Strong — The draft agreement appears significantly unfair and not aligned with Quebec family law principles.</td><td>Strong — The draft agreement is fundamentally unfair and fails to comply with Quebec's family patrimony and support guidelines.</td></tr></tbody></table>
+  <div class="deb-note"><b>Consensus:</b> All analysts agreed: family patrimony mandates ~$155,000 for home equity alone, pension must be valued and divided, child support cannot be deferred under Quebec law, zero spousal support dramatically departs from SSAG ranges given 12-year marriage and $88,000 income gap</div>
+  <div class="deb-note"><b>Dissent:</b> Nova Pro and Llama incorrectly stated rental condo was family patrimony (it's acquests property). Mistral confused bonuses as divisible property rather than imputable income. Panel underweighted settlement-risk if client signs due to pressure. Ruling: rental condo is acquests not patrimony; bonuses are income for support not property division; settlement pressure is the most urgent practical risk.</div>
+  <div class="deb-note"><b>How the debate evolved:</b> Initial positions correctly identified the draft's inadequacy but conflated family patrimony with acquests regime. Discussion clarified that rental property falls under different rules than family residence, and that bonuses affect support calculations not property division. Opus provided concrete support estimates that grounded the analysis.</div>
+</section>
+
+<section>
+  <div class="sec-eyebrow"><div class="num">9</div><h2>Your own account (verbatim)</h2><span class="who">Intake</span></div>
+  <div class="qline" style="margin-bottom:1rem">Your question to the AI Council: My spouse’s lawyer sent the attached draft agreement — am I giving up more than Quebec rules and the guidelines say I would get?</div>
+  <div class="opinion"><p>FICTIONAL TEST CASE. Married 12 years in Quebec, two kids (8 and 10). I earn $52,000; my spouse earns about $140,000 plus bonuses that never show up in the numbers. Family home is worth about $520,000 with $210,000 left on the mortgage; my spouse also has an employer pension since before the wedding and a rental condo bought during the marriage. The draft agreement offers me $40,000 total, no spousal support, child support &quot;to be reviewed later&quot;, and I keep my own small RRSP. I want out but I do not want to be foolish.</p></div>
+  <div class="disclaimer"><b>Prepared for:</b> Test Client Tremblay &middot; client@example.com &middot; submitted . Files analyzed: test-records.pdf.</div>
+  <div class="disclaimer"><b>Disclaimer:</b> This is an informational, 100% AI-generated assessment of one side’s position in a divorce or separation. It is NOT reviewed by a lawyer or any human before delivery, is not legal advice, does not create a lawyer–client relationship, and does not replace a family lawyer in your jurisdiction. Never sign a separation agreement on the basis of this report alone. If you are unsafe at home, contact local emergency services or a domestic-violence hotline first.</div>
+  <div class="disclaimer"><b>Privacy:</b> the entire AI Council ran on AWS Bedrock under a signed HIPAA BAA — no outside model was ever contacted, your material was never stored, and none of it is used for training (ours or anyone's). Never reviewed by any human being. When this PDF reached you, every copy of your data was gone.</div>
+</section>
+</div>
+<footer>DivorceCheck &middot; AI Opinion &middot; 100% AI-automated &middot; instanthpi.ai</footer>
+</body></html>

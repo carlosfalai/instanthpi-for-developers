@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Status &amp; a note from the founder — The AI Council / InstantHPI</title>
+<meta name="description" content="What's live, what's paused, and why — an honest status page for the AI Council products.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Lato:wght@300;400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#1E3A8A; --navy-2:#1E40AF; --navy-ink:#152C6B;
+    --gold:#B45309; --gold-2:#92400E; --gold-soft:#FEF3E7; --gold-line:#F0C99A;
+    --bg:#F8FAFC; --surface:#FFFFFF; --ink:#0F172A; --muted:#64748B; --muted-bg:#E9EEF5;
+    --border:#CBD5E1; --border-soft:#E2E8F0; --green:#059669; --red:#DC2626;
+    --serif:'EB Garamond',Georgia,serif; --sans:'Lato',system-ui,sans-serif;
+    --sh-sm:0 1px 2px rgba(15,23,42,.06);
+    --sh:0 4px 6px -1px rgba(15,23,42,.08),0 2px 4px -2px rgba(15,23,42,.05);
+    --sh-lg:0 12px 20px -6px rgba(15,23,42,.12),0 4px 8px -4px rgba(15,23,42,.06);
+  }
+  *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth;font-size:16px}
+  body{font-family:var(--sans);color:var(--ink);background:var(--bg);line-height:1.7;-webkit-font-smoothing:antialiased}
+  a{color:var(--navy);text-decoration:underline}
+  h1,h2,h3{font-family:var(--serif);color:var(--navy);line-height:1.15;font-weight:600;letter-spacing:-.01em}
+  .wrap{max-width:820px;margin:0 auto;padding:0 24px}
+  .top-tag{background:#7F1D1D;color:#FEF2F2;text-align:center;padding:.55rem 1rem;font-size:.78rem;font-weight:900;letter-spacing:.06em;text-transform:uppercase}
+  header.hero{padding:3.5rem 0 2.5rem;text-align:center;border-bottom:1px solid var(--border-soft)}
+  header.hero h1{font-size:clamp(2rem,4.5vw,2.9rem);margin-bottom:.9rem}
+  header.hero p{color:var(--muted);font-size:1.1rem;max-width:60ch;margin:0 auto}
+  section{padding:2.6rem 0;border-bottom:1px solid var(--border-soft)}
+  section:last-of-type{border-bottom:none}
+  section h2{font-size:1.55rem;margin-bottom:1.1rem}
+  section h2 .n{color:var(--gold);font-family:var(--sans);font-weight:900;margin-right:.4rem}
+  p{margin-bottom:.9rem}
+  ul{margin:0 0 .9rem 1.3rem}
+  li{margin-bottom:.55rem}
+  .box{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:1.6rem 1.8rem;box-shadow:var(--sh-sm)}
+  .box + .box{margin-top:1rem}
+  .ok{border-left:4px solid var(--green)}
+  .paused{border-left:4px solid var(--gold)}
+  .tag{display:inline-block;font-weight:900;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;padding:.25rem .6rem;border-radius:6px;margin-bottom:.5rem}
+  .tag.ok{background:#ECFDF5;color:var(--green);border:none}
+  .tag.paused{background:var(--gold-soft);color:var(--gold-2);border:none}
+  .founder{background:linear-gradient(160deg,var(--navy),var(--navy-ink));color:#fff;border-radius:16px;padding:2.2rem 2.2rem}
+  .founder a{color:#F0C99A}
+  .founder p{color:#EEF2FF}
+  footer{padding:2.5rem 0;text-align:center;color:var(--muted);font-size:.85rem}
+  footer a{color:var(--navy)}
+</style>
+</head>
+<body>
+
+<div class="top-tag">100% AI-automated services &middot; never reviewed by any human being &middot; never stored &middot; not professional advice</div>
+
+<header class="hero">
+  <div class="wrap">
+    <h1>Status &amp; a note from the founder</h1>
+    <p>What's live right now, what's paused, and why — plainly, without spin.</p>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <h2><span class="n">01</span>Available right now</h2>
+    <div class="box ok">
+      <span class="tag ok">Live</span>
+      <p>Sample reports, product information, and pricing pages are fully available across every AI Council product (CaseCheck, DivorceCheck, ImmortalityCheck, NutritionCheck, DisabilityCheck, and the rest). You can read a full sample AI Opinion for any product before deciding anything.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2><span class="n">02</span>Temporarily paused</h2>
+    <div class="box paused">
+      <span class="tag paused">Paused</span>
+      <p><b>Paid checkout is paused on all products.</b> Every report is delivered exclusively through AWS SES from inside our AWS HIPAA BAA boundary — by design, we never route your data through any other channel, including our own email accounts. AWS currently limits that channel to a pre-approved list of addresses while our production-sending request is under review. Rather than accept your payment and risk not delivering your report, we've paused checkout entirely until that review clears. No one is being charged for something we can't yet deliver.</p>
+      <p style="margin-bottom:0">We expect this to resolve in the coming days. Checking back here is the fastest way to know when paid reports reopen.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2><span class="n">03</span>Known issues &amp; things still in progress</h2>
+    <ul>
+      <li>We're building thirteen products simultaneously, by a very small team — expect rough edges, inconsistent polish between products, and the occasional bug.</li>
+      <li>Some of our paid tiers exist ahead of real demand — we shipped them to learn, not because we've confirmed everyone needs them. We'd rather be upfront about that than pretend otherwise.</li>
+      <li>The flagship product (CaseCheck) has had the most real-world testing; newer products (DivorceCheck, NutritionCheck, and others) are less battle-tested.</li>
+      <li>Founder/customer-support contact is a single inbox (info@instanthpi.ai) — response times vary while we're heads-down building.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="founder box founder">
+      <h2 style="color:#fff">A note from the founder</h2>
+      <p>We're building all of this at the same time — fully Claude-coded, one feature and one fix at a time, in the open. We're a small team and actively looking to grow it; if you want to contribute, reach out. We intend to be as fair as possible with everyone who helps build this, and we're genuinely grateful for the trust you've placed in us so far.</p>
+      <p>The site is buggy in places because we're developing everything simultaneously. A number of our paid products aren't strictly needed yet from our own end — we built them ahead of demand, learning as we go, and we'd rather tell you that than hide it.</p>
+      <p>Our mission, first and foremost, is to spread the <a href="https://instanthpi.ai/network/">Healthcare Blockchain</a> and to provide education on how it works and what it can do for you and your community — free, verified healthcare AI, open to everyone. Every paid product on this site exists to fund that mission.</p>
+      <p style="margin-bottom:0">Please forgive the mistakes we make along the way while we try to make this dream — free, trustworthy AI healthcare for everyone — a reality.</p>
+      <p style="margin:1.4rem 0 0;font-size:.92rem;color:#C7D2FE;border-top:1px solid rgba(255,255,255,.18);padding-top:1.2rem">
+        Founder Carlos Faviel Font, MD designed the clinical questionnaires and medical frameworks himself, drawing on his own practice as a physician. He learned the craft of AI automation — designing sequences of AI models working together — from
+        <a href="https://jointherealworld.com/a/ppntpkgfpp">The Real World's AI automation course</a>, years before Claude Code existed. The site's code itself is fully Claude-coded, built on that automation foundation.
+      </p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <a href="/">&larr; Back to CaseCheck</a> &middot; Questions: <a href="mailto:info@instanthpi.ai">info@instanthpi.ai</a>
+  </div>
+</footer>
+
+</body>
+</html>
