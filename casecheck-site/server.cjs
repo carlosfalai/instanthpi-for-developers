@@ -15,10 +15,10 @@ const { sendReview } = require('./mailer.cjs');
 const { htmlToPdf } = require('./pdf.cjs');
 const { available: bedrockAvailable } = require('./bedrock.cjs');
 
-// ---- env (file locally; process.env on Render) ----
+// ---- env (project-local .env for local dev; process.env in production) ----
 const FILE_ENV = {};
 try {
-  fs.readFileSync('C:/Users/insta/.claude/.env', 'utf8').split(/\r?\n/).forEach(l => {
+  fs.readFileSync(path.join(__dirname, '.env'), 'utf8').split(/\r?\n/).forEach(l => {
     const m = l.match(/^([A-Z0-9_]+)=(.*)$/); if (m) FILE_ENV[m[1]] = m[2].replace(/^["']|["']$/g, '').trim();
   });
 } catch (_) {}

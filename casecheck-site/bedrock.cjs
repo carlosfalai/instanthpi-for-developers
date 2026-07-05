@@ -4,12 +4,13 @@
 
 'use strict';
 const fs = require('fs');
+const path = require('path');
 const { BedrockRuntimeClient, ConverseCommand } = require('@aws-sdk/client-bedrock-runtime');
 
 function fileEnv() {
   const env = {};
   try {
-    fs.readFileSync('C:/Users/insta/.claude/.env', 'utf8').split(/\r?\n/).forEach(l => {
+    fs.readFileSync(path.join(__dirname, '.env'), 'utf8').split(/\r?\n/).forEach(l => {
       const m = l.match(/^([A-Z0-9_]+)=(.*)$/); if (m) env[m[1]] = m[2].replace(/^["']|["']$/g, '').trim();
     });
   } catch (_) {}
