@@ -127,12 +127,10 @@ function fakePdfHtml(kind) {
     // save the report as the public sample page
     if (okGen && out.html) {
       // PUBLISH SCRUB: the delivery inbox is ours (real work email) — it must
-      // never appear on a public sample page. Anything @centremedicalfont.ca
-      // in the report body becomes the placeholder client address.
+      // never appear on a public sample page. TODO: if you route through your
+      // own internal/clinic domain, add the same replace() here for it.
       const scrubbed = out.html
-        .split(CUSTOMER_EMAIL).join('client@example.com')
-        .replace(/[A-Za-z0-9._%+-]+@centremedicalfont\.ca/g,
-          m => m === 'info@instanthpi.ai' ? m : 'client@example.com');
+        .split(CUSTOMER_EMAIL).join('client@example.com');
       const html = scrubbed.replace('<body>', `<body>\n<div style="background:#1E3A8A;color:#fff;text-align:center;padding:8px;font-family:Lato,sans-serif;font-size:.8rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase">SAMPLE REPORT · fictional customer created for system verification · no real persons or data</div>`);
       fs.writeFileSync(path.join(__dirname, `sample-${c.slug}.html`), html);
       console.log(`    sample saved: sample-${c.slug}.html`);

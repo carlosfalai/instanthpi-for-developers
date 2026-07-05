@@ -593,7 +593,6 @@ footer a{color:#F0C99A}
   <a href="https://instanthpi.ai/donations/">Donations</a>
   <a href="https://instanthpi.ai/courses/">Courses</a>
   <a href="https://instanthpi.ai/physicians/">For Physicians</a>
-  <a href="https://instanthpi.ai/developers/">Developers</a>
   <a href="https://github.com/carlosfalai/free-universal-healthcare-ai">GitHub</a>
 </nav>
 <nav class="top">${nav}</nav>

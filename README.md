@@ -24,6 +24,14 @@ Both folders are meant to be cloned and run on their own — hand either one
 to Claude Code (or any coding agent) and it should be able to reproduce the
 working setup end to end, not just read a fragment.
 
+### Not in here yet
+
+This repo currently covers the AI Council product suite and the physician
+automation prompts only. Additional bot projects (a fitness Telegram bot, a
+grocery/épicerie bot, and language-learning bots) are planned additions,
+pending sync from another machine — they are not included yet, so don't
+assume they're here until this README says otherwise.
+
 ## Quick start
 
 ```bash

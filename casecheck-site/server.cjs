@@ -15,10 +15,12 @@ const { sendReview } = require('./mailer.cjs');
 const { htmlToPdf } = require('./pdf.cjs');
 const { available: bedrockAvailable } = require('./bedrock.cjs');
 
-// ---- env (project-local .env for local dev; process.env in production) ----
+// ---- env (file locally; process.env in production) ----
+// TODO: point CASECHECK_ENV_FILE at your own local secrets file (or just export
+// real env vars / use a process manager) — no real path or secret is baked in here.
 const FILE_ENV = {};
 try {
-  fs.readFileSync(path.join(__dirname, '.env'), 'utf8').split(/\r?\n/).forEach(l => {
+  fs.readFileSync(process.env.CASECHECK_ENV_FILE || './.env', 'utf8').split(/\r?\n/).forEach(l => {
     const m = l.match(/^([A-Z0-9_]+)=(.*)$/); if (m) FILE_ENV[m[1]] = m[2].replace(/^["']|["']$/g, '').trim();
   });
 } catch (_) {}

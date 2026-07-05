@@ -2,20 +2,21 @@
 'use strict';
 // scrub-check.cjs — pre-publish guard. Scans every public HTML page for
 // strings that must never be published (internal emails, phone-like and
-// QC-NAM-like identifiers). Exits 1 with a report if anything is found.
+// government-id-like identifiers). Exits 1 with a report if anything is found.
 //
 // Run before every commit/deploy:  node scrub-check.cjs
-// The ONLY allowed @centremedicalfont.ca address on public pages is the
-// published contact cff@centremedicalfont.ca.
+// EXAMPLE POLICY (edit for your own deployment): the only publishable
+// contacts are your own support inbox(es) — swap the domain below for yours.
+// Any other internal/clinic-domain or personal gmail address is disallowed
+// on public pages.
 const fs = require('fs');
 const path = require('path');
 
-// 2026-07-03 policy: the ONLY publishable contacts are info@instanthpi.ai
-// and noreply@instanthpi.ai. Clinic-domain and gmail addresses never appear
-// on public pages.
+// TODO: replace 'your-internal-domain.example' with the private domain you
+// never want leaking onto a public page (e.g. a clinic or internal domain).
 const FORBIDDEN = [
-  { name: 'clinic email (@centremedicalfont.ca)',
-    re: /[A-Za-z0-9._%+-]+@centremedicalfont\.ca/g,
+  { name: 'internal domain email (@your-internal-domain.example)',
+    re: /[A-Za-z0-9._%+-]+@your-internal-domain\.example/g,
     allow: () => false },
   { name: 'gmail/personal address', re: /[A-Za-z0-9._%+-]+@gmail\.com/g, allow: () => false },
   { name: 'QC NAM-like id (AAAA00000000)', re: /\b[A-Z]{4}\d{8}\b/g, allow: () => false },

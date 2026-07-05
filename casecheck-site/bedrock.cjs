@@ -1,16 +1,18 @@
 // CaseCheck — AWS Bedrock helper (runs inside the AWS BAA / HIPAA boundary).
-// All PHI processing (de-identification) and the multi-AI panel run here under the
-// instanthpi-bedrock IAM user in account 730335301855, us-east-1.
+// All PHI processing (de-identification) and the multi-AI panel run here under an
+// IAM user scoped to bedrock:InvokeModel in your own AWS account (set AWS_ACCOUNT_ID
+// in your env if you want to reference it in logs/comments), us-east-1 by default.
 
 'use strict';
 const fs = require('fs');
-const path = require('path');
 const { BedrockRuntimeClient, ConverseCommand } = require('@aws-sdk/client-bedrock-runtime');
 
 function fileEnv() {
+  // TODO: set your own real secrets via process.env (export/.env) — this file-fallback
+  // path is just this project's local convention and is safe to delete or repoint.
   const env = {};
   try {
-    fs.readFileSync(path.join(__dirname, '.env'), 'utf8').split(/\r?\n/).forEach(l => {
+    fs.readFileSync(process.env.CASECHECK_ENV_FILE || './.env', 'utf8').split(/\r?\n/).forEach(l => {
       const m = l.match(/^([A-Z0-9_]+)=(.*)$/); if (m) env[m[1]] = m[2].replace(/^["']|["']$/g, '').trim();
     });
   } catch (_) {}

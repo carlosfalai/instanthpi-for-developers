@@ -1,5 +1,5 @@
 // AI COUNCIL — multi-model DEBATE, run ENTIRELY inside the AWS Bedrock BAA boundary.
-// Every seat is a Bedrock model under the signed HIPAA BAA (acct 730335301855, us-east-1).
+// Every seat is a Bedrock model under your own signed HIPAA BAA AWS account (us-east-1 by default).
 // Nothing leaves the boundary; no external AI vendor is contacted; no data is used for training.
 // Because all models are in-BAA, no de-identification is required — the council reasons over
 // the real text and the report is delivered to the client. Nothing is stored.

@@ -4,9 +4,10 @@
 
 $ErrorActionPreference = 'Stop'
 $TaskName = 'CaseCheck Chart Sync'
+# Uses this script's own folder, so it works from wherever you cloned the repo.
 $Node = (Get-Command node).Source
-$Script = 'C:\Users\insta\casecheck-site\sync-charts.cjs'
-$WorkDir = 'C:\Users\insta\casecheck-site'
+$WorkDir = $PSScriptRoot
+$Script = Join-Path $WorkDir 'sync-charts.cjs'
 
 $action = New-ScheduledTaskAction -Execute $Node -Argument 'sync-charts.cjs' -WorkingDirectory $WorkDir
 

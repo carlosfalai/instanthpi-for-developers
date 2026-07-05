@@ -21,14 +21,8 @@ services:
         sync: false      # optional; payment confirmation happens via /submit session verification
       # NO external AI keys — the entire council runs on Bedrock inside the AWS BAA.
       - key: AWS_ACCESS_KEY_ID
-        sync: false      # instanthpi-bedrock IAM (acct 730335301855) — the whole AI Council under the AWS BAA
+        sync: false      # your own IAM user/role with bedrock:InvokeModel — the whole AI Council runs under your AWS BAA
       - key: AWS_SECRET_ACCESS_KEY
         sync: false
       - key: BEDROCK_REGION
         value: us-east-1
-      - key: GMAIL_CFF_CLIENT_ID
-        sync: false
-      - key: GMAIL_CFF_CLIENT_SECRET
-        sync: false
-      - key: GMAIL_CFF_REFRESH_TOKEN
-        sync: false
